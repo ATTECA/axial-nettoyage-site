@@ -3,6 +3,11 @@
 // Change it here, and every section follows.
 export const sectionX = "px-6 md:px-14 lg:px-32 3xl:px-[11vw]";
 
+// French typography: the space before ? ! : ; becomes non-breaking, so the
+// sign never ends up alone at the start of a line. Use it on texts that
+// come from data (FAQ, service pages, CTA cards).
+export const fr = (text: string) => text.replace(/ ([?!:;])/g, " $1");
+
 // Small coloured label above a section title ("QUI SOMMES-NOUS"…)
 export const eyebrow =
   "font-heading text-sm font-semibold tracking-widest text-primary uppercase";

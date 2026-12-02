@@ -1,0 +1,123 @@
+---
+// One page per service: /services/bureaux, /services/vitres…
+// Same structure for all 7 (from the wireframe): hero, "Ce que comprend la
+// prestation", "Ce qui se règle avec vous", FAQ, final call to action.
+// The texts are in src/data/servicePages.ts; the photos are the same as on
+// the home page (src/assets/services/<slug>.jpg).
+import { Icon } from "astro-icon/components";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import TitleStreak from "../../components/TitleStreak.astro";
+import Faq from "../../components/Faq.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import PhotoPlaceholder from "../../components/PhotoPlaceholder.astro";
+import { services, site, phoneHref } from "../../data/site";
+import { servicePages } from "../../data/servicePages";
+import { sectionX, eyebrow, gradientText, fr } from "../../lib/layout";
+import { glossy, glossyBlue, glossyWhite, arrow } from "../../lib/buttons";
+
+// Build time: one page for each service in site.ts
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service, page: servicePages[service.slug] },
+  }));
+}
+
+const { service, page } = Astro.props;
+
+// Same photos as the home page, found by slug
+const photos = import.meta.glob<{ default: ImageMetadata }>("../../assets/services/*.jpg", { eager: true });
+const photo = photos[`../../assets/services/${service.slug}.jpg`]?.default;
+
+const tile =
+  "flex size-12 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-secondary to-primary text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_8px_18px_-8px_rgb(49_123_185/0.7)]";
+---
+
+<BaseLayout title={`${service.title} | Axial Nettoyage`} description={page.seo}>
+  <!-- 1. Hero: text + photo -->
+  <section class:list={[sectionX, "pt-16 pb-20 md:pt-24 md:pb-28"]}>
+    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <p class={eyebrow}>{page.eyebrow}</p>
+        <h1 class="mt-3 text-4xl leading-tight font-semibold text-balance md:text-5xl">
+          {page.title}<span class={gradientText}>{page.highlight}</span>{page.titleEnd}
+        </h1>
+        <TitleStreak class="mt-5" />
+        <p class="mt-6 text-lg text-pretty text-ink/70">{fr(page.intro)}</p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href="/devis" class:list={[glossy, glossyBlue, "flex justify-center px-7 py-3.5"]}>
+            Demander un devis
+            <Icon name="tabler:arrow-right" class={arrow} />
+          </a>
+          <a href={phoneHref} class:list={[glossy, glossyWhite, "flex justify-center px-7 py-3.5"]}>
+            <Icon name="tabler:phone" class="size-4" />{site.phone}
+          </a>
+        </div>
+      </div>
+      <!-- alt="" = decorative: the title says what it is -->
+      {photo ? (
+        <Image
+          src={photo}
+          alt=""
+          widths={[600, 900, 1200]}
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          loading="eager"
+          class="aspect-4/3 w-full rounded-4xl object-cover shadow-[0_24px_60px_-24px_rgb(22_50_79/0.45)]"
+        />
+      ) : (
+        <PhotoPlaceholder icon={service.icon} class="aspect-4/3" />
+      )}
+    </div>
+  </section>
+
+  <!-- 2. What's included -->
+  <section class:list={[sectionX, "pb-20 md:pb-28"]}>
+    <h2 class="text-3xl leading-tight font-semibold text-balance md:text-4xl">Ce que comprend la prestation</h2>
+    <p class="mt-4 max-w-2xl text-lg text-pretty text-ink/70">{fr(page.includedIntro)}</p>
+    <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {page.included.map((item) => (
+        <li class="flex gap-4 rounded-3xl border border-white bg-white/70 p-6 shadow-[0_18px_40px_-22px_rgb(22_50_79/0.3)]">
+          <span class={tile}><Icon name={item.icon} class="size-6" /></span>
+          <div>
+            <h3 class="font-heading text-lg font-semibold text-balance">{item.title}</h3>
+            <p class="mt-1 text-pretty text-ink/70">{fr(item.text)}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 3. What's agreed with you: blue glass band -->
+  <section class:list={[sectionX, "pb-20 md:pb-28"]}>
+    <div class="relative isolate overflow-hidden rounded-4xl bg-linear-to-br from-primary to-[#25629a] px-6 py-14 text-white shadow-[0_24px_60px_-24px_rgb(22_50_79/0.6)] md:px-12 md:py-16">
+      <div class="absolute -top-24 -right-24 -z-10 size-72 rounded-full bg-[#c6e47a]/30 blur-3xl" aria-hidden="true"></div>
+      <h2 class="text-3xl leading-tight font-semibold text-balance md:text-4xl">Ce qui se règle avec vous</h2>
+      <p class="mt-4 max-w-2xl text-lg text-pretty text-white/80">
+        {fr(page.settingsIntro ?? "Chaque contrat est construit selon vos locaux et votre activité.")}
+      </p>
+      <ul class="mt-10 grid gap-5 md:grid-cols-3">
+        {page.settings.map((item) => (
+          <li class="rounded-3xl border border-white/25 bg-white/10 p-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.3)] backdrop-blur-md">
+            <span class="flex size-12 items-center justify-center rounded-2xl border border-white/30 bg-white/15 text-accent">
+              <Icon name={item.icon} class="size-6" />
+            </span>
+            <h3 class="mt-5 font-heading text-xl font-semibold">{item.title}</h3>
+            <p class="mt-2 text-pretty text-white/80">{fr(item.text)}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. FAQ -->
+  <Faq title="Questions fréquentes" intro={page.faqIntro} items={page.faq} />
+
+  <!-- 5. Final call to action -->
+  <CtaBand
+    title={page.ctaTitle}
+    text={page.ctaText ?? "Décrivez-nous vos locaux : nous vous répondons sous 24 heures ouvrées avec une proposition adaptée."}
+    phone
+  />
+</BaseLayout>
