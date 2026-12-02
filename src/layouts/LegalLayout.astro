@@ -1,0 +1,96 @@
+---
+// Shared page for the legal texts (/mentions-legales, /confidentialite):
+// the same intro card as /devis and /contact, then the text in one
+// comfortable reading column. The headings, paragraphs and lists inside
+// get their style from the .legal rules below (no class needed on each).
+import BaseLayout from "./BaseLayout.astro";
+import { legal } from "../data/site";
+import { sectionX, gradientText } from "../lib/layout";
+
+interface Props {
+  title: string;
+  description: string;
+  // Words before the gradient word, and the gradient word
+  heading: string;
+  highlight: string;
+}
+const { title, description, heading, highlight } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <section class:list={[sectionX, "pt-16 md:pt-24"]}>
+    <div class="rounded-4xl border border-white bg-linear-to-br from-white/80 to-powder/40 px-6 py-14 text-center shadow-[0_24px_60px_-24px_rgb(22_50_79/0.3)] md:py-20">
+      <h1 class="text-4xl leading-tight font-semibold text-balance md:text-6xl">
+        {heading} <span class={gradientText}>{highlight}</span>
+      </h1>
+      <p class="mt-5 text-ink/60">Dernière mise à jour&nbsp;: {legal.updated}</p>
+    </div>
+  </section>
+
+  <article class:list={[sectionX, "legal py-20 md:py-28"]}>
+    <div class="mx-auto max-w-3xl">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  /* Text styles for everything written inside the page */
+  .legal :global(h2) {
+    margin-top: 3.5rem;
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .legal :global(h2:first-child) {
+    margin-top: 0;
+  }
+  /* Small lime squeegee streak under each heading */
+  .legal :global(h2)::after {
+    content: "";
+    display: block;
+    width: 4rem;
+    height: 0.25rem;
+    margin-top: 0.75rem;
+    border-radius: 9999px;
+    transform: skewX(-12deg);
+    background: linear-gradient(to right, var(--color-accent), transparent);
+  }
+  .legal :global(h3) {
+    margin-top: 2rem;
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .legal :global(p),
+  .legal :global(ul) {
+    margin-top: 1rem;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: rgb(22 50 79 / 0.8);
+    text-wrap: pretty;
+  }
+  .legal :global(ul) {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .legal :global(li) {
+    margin-top: 0.4rem;
+  }
+  .legal :global(li::marker) {
+    color: var(--color-accent);
+  }
+  .legal :global(a) {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .legal :global(a:hover) {
+    color: var(--color-ink);
+  }
+  .legal :global(strong) {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+</style>

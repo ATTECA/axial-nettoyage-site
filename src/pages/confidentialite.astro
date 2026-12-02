@@ -1,0 +1,87 @@
+---
+// Politique de confidentialité (RGPD): what the /devis and /contact forms
+// collect, why, for how long, who receives it, and the visitor's rights.
+// Linked from the footer and from the consent line under both forms.
+import LegalLayout from "../layouts/LegalLayout.astro";
+import { site, emailHref } from "../data/site";
+---
+
+<LegalLayout
+  title="Politique de confidentialité | Axial Nettoyage"
+  description="Comment Axial Nettoyage utilise et protège les informations envoyées par les formulaires de contact et de devis."
+  heading="Politique de"
+  highlight="confidentialité"
+>
+  <h2>Qui est responsable de vos données&nbsp;?</h2>
+  <p>
+    Le responsable du traitement est <strong>{site.legalName}</strong>, {site.address}. Pour toute question sur
+    vos données, écrivez-nous à <a href={emailHref}>{site.email}</a>.
+  </p>
+
+  <h2>Quelles données collectons-nous&nbsp;?</h2>
+  <p>Uniquement ce que vous nous transmettez vous-même via les formulaires de devis et de contact&nbsp;:</p>
+  <ul>
+    <li>vos nom et prénom, et le nom de votre entreprise si vous l’indiquez&nbsp;;</li>
+    <li>votre numéro de téléphone et votre adresse email&nbsp;;</li>
+    <li>
+      les informations sur votre demande&nbsp;: objet, prestations souhaitées, type et surface de vos locaux,
+      commune, fréquence et créneaux d’intervention, et votre message.
+    </li>
+  </ul>
+  <p>Nous ne vous demandons aucune donnée sensible. Merci de ne pas en indiquer dans votre message.</p>
+
+  <h2>Pourquoi&nbsp;?</h2>
+  <p>
+    Ces informations servent uniquement à répondre à votre demande&nbsp;: vous rappeler, établir un devis,
+    organiser une éventuelle visite et assurer le suivi de la relation commerciale. Ce traitement repose sur les
+    mesures précontractuelles prises à votre demande et sur notre intérêt légitime à répondre aux entreprises qui
+    nous sollicitent.
+  </p>
+  <p>Vos données ne sont jamais vendues, ni utilisées pour de la publicité.</p>
+
+  <h2>Combien de temps les gardons-nous&nbsp;?</h2>
+  <ul>
+    <li>
+      Si votre demande n’aboutit pas à un contrat&nbsp;: 3 ans au plus après notre dernier échange, puis elles
+      sont supprimées.
+    </li>
+    <li>
+      Si vous devenez client&nbsp;: pendant toute la durée du contrat, puis pendant les durées de conservation
+      imposées par la loi (notamment comptables).
+    </li>
+  </ul>
+
+  <h2>Qui y a accès&nbsp;?</h2>
+  <p>
+    Seule l’équipe d’{site.name} chargée de votre demande. Pour fonctionner, le site fait appel à deux
+    prestataires techniques, qui n’utilisent pas vos données pour leur propre compte&nbsp;:
+  </p>
+  <ul>
+    <li>
+      <strong>Web3Forms</strong> (web3forms.com), qui transmet le contenu des formulaires jusqu’à notre boîte
+      email&nbsp;;
+    </li>
+    <li><strong>Cloudflare</strong> (cloudflare.com), qui héberge le site.</li>
+  </ul>
+  <p>
+    Ces prestataires peuvent traiter des données hors de l’Union européenne, notamment aux États-Unis. Ces
+    transferts sont encadrés par les garanties prévues par le RGPD (clauses contractuelles types de la
+    Commission européenne ou cadre de protection des données UE–États-Unis).
+  </p>
+
+  <h2>Cookies</h2>
+  <p>
+    Ce site ne dépose aucun cookie publicitaire et n’utilise aucun outil de mesure d’audience. Aucun bandeau de
+    consentement n’est donc nécessaire.
+  </p>
+
+  <h2>Vos droits</h2>
+  <p>
+    Vous pouvez à tout moment accéder à vos données, les faire corriger ou supprimer, vous opposer à leur
+    traitement, en demander la limitation ou la portabilité. Il suffit de nous écrire à <a href={emailHref}>{site.email}</a>&nbsp;: nous vous répondons dans un délai d’un mois au plus.
+  </p>
+  <p>
+    Si vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés, vous pouvez adresser une
+    réclamation à la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).
+  </p>
+</LegalLayout>

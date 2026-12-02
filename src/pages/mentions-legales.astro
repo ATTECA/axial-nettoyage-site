@@ -1,0 +1,61 @@
+---
+// Mentions légales: required on any French business website (loi pour la
+// confiance dans l'économie numérique, art. 6). Company details come from
+// "legal" in site.ts; the missing ones show as "à compléter".
+import LegalLayout from "../layouts/LegalLayout.astro";
+import Fill from "../components/Fill.astro";
+import { site, legal, phoneHref, emailHref } from "../data/site";
+---
+
+<LegalLayout
+  title="Mentions légales | Axial Nettoyage"
+  description="Mentions légales du site Axial Nettoyage : éditeur, hébergeur, propriété intellectuelle."
+  heading="Mentions"
+  highlight="légales"
+>
+  <h2>Éditeur du site</h2>
+  <p>
+    Le site axialnettoyage.fr est édité par <strong>{site.legalName}</strong>, société par actions simplifiée
+    unipersonnelle au capital de <Fill value={legal.capital} what="capital social" />.
+  </p>
+  <ul>
+    <li>Siège social&nbsp;: {site.address}</li>
+    <li>SIRET&nbsp;: <Fill value={legal.siret} what="numéro SIRET" /></li>
+    <li>Immatriculation&nbsp;: <Fill value={legal.rcs} what="RCS (ville et numéro)" /></li>
+    <li>TVA intracommunautaire&nbsp;: <Fill value={legal.vat} what="numéro de TVA" /></li>
+    <li>Téléphone&nbsp;: <a href={phoneHref}>{site.phone}</a></li>
+    <li>Email&nbsp;: <a href={emailHref}>{site.email}</a></li>
+  </ul>
+  <p>Directeur de la publication&nbsp;: <Fill value={legal.director} what="nom du représentant légal" />.</p>
+
+  <h2>Hébergement</h2>
+  <p>Le site est hébergé par {legal.host}.</p>
+
+  <h2>Propriété intellectuelle</h2>
+  <p>
+    L’ensemble des contenus de ce site (textes, logo, éléments graphiques, mise en page) est la propriété de {site.legalName}, sauf mention contraire. Toute reproduction ou réutilisation, totale ou partielle, sans
+    autorisation écrite préalable est interdite.
+  </p>
+  <p>
+    Certaines photographies proviennent de la banque d’images Unsplash et sont utilisées conformément à sa
+    licence.
+  </p>
+
+  <h2>Responsabilité</h2>
+  <p>
+    Les informations présentées sur ce site sont fournies à titre indicatif et peuvent évoluer. Elles ne
+    constituent pas une offre contractuelle&nbsp;: seul le devis remis par {site.name} engage les deux parties. {site.name} s’efforce de tenir ces informations à jour, mais ne saurait être tenue responsable d’une
+    erreur ou d’une omission.
+  </p>
+
+  <h2>Données personnelles</h2>
+  <p>
+    Les informations envoyées par les formulaires de contact et de devis sont traitées comme décrit dans notre <a href="/confidentialite">politique de confidentialité</a>.
+  </p>
+
+  <h2>Droit applicable</h2>
+  <p>
+    Le présent site et ses mentions légales sont soumis au droit français. En cas de litige, et à défaut
+    d’accord amiable, les tribunaux compétents seront ceux du ressort du siège social de {site.legalName}.
+  </p>
+</LegalLayout>

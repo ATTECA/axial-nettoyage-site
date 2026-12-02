@@ -10,6 +10,27 @@ export const site = {
   zone: "Montpellier et tout l’Hérault",
 };
 
+// Company details for the legal pages (/mentions-legales, /confidentialite).
+// From the company's official record (RCS Montpellier, 11/12/2024).
+// If a value is ever left empty, the page shows a highlighted
+// "à compléter" in its place, so nothing goes live half-written unnoticed.
+export const legal = {
+  // Share capital, e.g. "1 000 €"
+  capital: "500 €",
+  // 14 digits, e.g. "123 456 789 00012"
+  siret: "938 399 573 00014",
+  // e.g. "RCS Montpellier 123 456 789"
+  rcs: "RCS Montpellier 938 399 573",
+  // Intra-community VAT number, e.g. "FR12 123456789"
+  vat: "FR32 938 399 573",
+  // Director of publication: the company's legal representative (name)
+  director: "M. Nouredine Azahoum",
+  // Website host (Cloudflare Pages)
+  host: "Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis (cloudflare.com)",
+  // Shown at the top of both pages
+  updated: "décembre 2026",
+};
+
 // Web3Forms access key, shared by the /devis and /contact forms. Created on
 // web3forms.com with the address that should RECEIVE the messages. It's
 // meant to be public (it can only send to that one address).
