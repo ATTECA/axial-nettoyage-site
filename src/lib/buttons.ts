@@ -18,6 +18,11 @@ export const glossyBlue =
 export const glossyLime =
   "bg-linear-to-b from-[#c6e47a] to-accent text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.6),inset_0_-2px_0_rgb(110_150_30/0.35),0_6px_16px_-4px_rgb(22_50_79/0.45)] hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.6),inset_0_-2px_0_rgb(110_150_30/0.35),0_10px_24px_-6px_rgb(22_50_79/0.55)] active:shadow-[inset_0_1px_0_rgb(255_255_255/0.6),inset_0_-1px_0_rgb(110_150_30/0.35),0_3px_8px_-2px_rgb(22_50_79/0.45)]";
 
+// Blue -> lime gradient like the special words in titles (gradientText),
+// in lighter tints so the button stays soft. Dark (ink) text.
+export const glossyGradient =
+  "bg-linear-to-r from-[#9fcdf0] to-[#cfe98f] text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.6),inset_0_-2px_0_rgb(22_50_79/0.15),0_6px_16px_-4px_rgb(22_50_79/0.45)] hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.6),inset_0_-2px_0_rgb(22_50_79/0.15),0_10px_24px_-6px_rgb(22_50_79/0.55)] active:shadow-[inset_0_1px_0_rgb(255_255_255/0.6),inset_0_-1px_0_rgb(22_50_79/0.15),0_3px_8px_-2px_rgb(22_50_79/0.45)]";
+
 export const glossyWhite =
   "bg-linear-to-b from-white to-[#dfeaf3] text-primary shadow-[inset_0_-2px_0_rgb(49_123_185/0.15),0_6px_16px_-4px_rgb(22_50_79/0.45)]";
 

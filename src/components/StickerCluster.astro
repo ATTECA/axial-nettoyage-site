@@ -10,6 +10,7 @@
 import { Icon } from "astro-icon/components";
 import DevisBadge from "./DevisBadge.astro";
 import PhoneSticker from "./PhoneSticker.astro";
+import FloatBubble from "./FloatBubble.astro";
 
 interface Props {
   class?: string;
@@ -82,6 +83,11 @@ const star = "M0 -24 Q1.6 -1.6 24 0 Q1.6 1.6 0 24 Q-1.6 1.6 -24 0 Q-1.6 -1.6 0 -
       stroke-linejoin="round"
     />
   </svg>
+
+  <!-- Two small soap bubbles in the gap between the pill, the badge and
+       the phone, as if they had just floated off the badge -->
+  <FloatBubble class="absolute top-[5.5rem] left-[13.25rem] z-20 size-11" />
+  <FloatBubble class="absolute top-[4.9rem] left-[16.25rem] z-20 size-6" delay={2.5} />
 
   <!-- Two hand-drawn arrows with "Cliquez !", pointing at the badge (left)
        and at the phone (right). Drawn on a bigger area than the cluster box:
