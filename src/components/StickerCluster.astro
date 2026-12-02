@@ -1,0 +1,92 @@
+---
+// A deliberate cluster of stickers, like on a laptop lid:
+// - the scalloped "Devis gratuit" badge, the biggest, in the middle
+// - the round phone sticker overlapping its bottom right edge (on top)
+// - a "Réponse sous 24 h" pill peeking out behind its top right
+// - a small sparkle sticker overlapping its bottom left
+// Each one has its own angle; all straighten up and grow on hover.
+// Positions are in px inside a fixed-size box, so the composition never
+// shifts; the box itself is centred by the parent.
+import { Icon } from "astro-icon/components";
+import DevisBadge from "./DevisBadge.astro";
+import PhoneSticker from "./PhoneSticker.astro";
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+// Look shared by the small paper stickers: white, thick edge, soft shadow
+const paper =
+  "ring-4 ring-white backface-hidden shadow-[0_12px_22px_-10px_rgb(22_50_79/0.5)] transition duration-300 hover:scale-110 hover:rotate-0";
+const star = "M0 -20 Q3 -3 20 0 Q3 3 0 20 Q-3 3 -20 0 Q-3 -3 0 -20Z";
+---
+
+<div class:list={["relative mx-auto h-64 w-[22rem]", className]}>
+  <!-- Behind: the pill, peeking out at the top right of the badge -->
+  <p
+    class:list={[
+      paper,
+      "absolute top-10 left-[9.5rem] z-0 flex rotate-[7deg] items-center gap-1.5 rounded-full bg-white px-4 py-2 font-heading text-sm font-semibold whitespace-nowrap text-primary",
+    ]}
+  >
+    <Icon name="tabler:clock" class="size-4" />
+    Réponse sous 24&nbsp;h
+  </p>
+
+  <!-- Middle: the badge (it tilts itself 12°) -->
+  <DevisBadge class="absolute top-12 left-16 z-10" />
+
+  <!-- On top: the phone sticker, overlapping the badge's bottom right -->
+  <PhoneSticker class="absolute top-37 left-46 z-20" />
+
+  <!-- On top: option 4, the iridescent die-cut sparkle on the badge's bottom left -->
+  <svg
+    viewBox="-30 -30 60 60"
+    class="sparkle-sticker absolute top-33 left-8 z-20 size-18 -rotate-12"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="sparkle-iridescent" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#a8cf45" />
+        <stop offset="0.3" stop-color="#7fe3e0" />
+        <stop offset="0.55" stop-color="#559fdc" />
+        <stop offset="0.8" stop-color="#9b7fe0" />
+        <stop offset="1" stop-color="#f3a6d8" />
+      </linearGradient>
+      <radialGradient id="sparkle-shine" cx="0.35" cy="0.3" r="0.5">
+        <stop offset="0" stop-color="white" stop-opacity="0.75" />
+        <stop offset="1" stop-color="white" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <path
+      d={star}
+      transform="scale(1.15)"
+      fill="url(#sparkle-iridescent)"
+      stroke="white"
+      stroke-width="6"
+      stroke-linejoin="round"
+      paint-order="stroke"
+    />
+    <path d={star} transform="scale(1.15)" fill="url(#sparkle-shine)" />
+    <path
+      d={star}
+      transform="translate(17 -16) scale(0.32)"
+      fill="white"
+      stroke="white"
+      stroke-width="10"
+      stroke-linejoin="round"
+    />
+  </svg>
+</div>
+
+<style is:global>
+  .sparkle-sticker {
+    filter: drop-shadow(0 6px 8px rgb(22 50 79 / 0.35));
+    transition: scale 0.3s ease, rotate 0.3s ease;
+  }
+  .sparkle-sticker:hover {
+    scale: 1.1;
+    rotate: 0deg;
+  }
+</style>
