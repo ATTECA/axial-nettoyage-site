@@ -11,6 +11,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import TitleStreak from "../../components/TitleStreak.astro";
 import Faq from "../../components/Faq.astro";
 import CtaBand from "../../components/CtaBand.astro";
+import Bubbles from "../../components/Bubbles.astro";
 import PhotoPlaceholder from "../../components/PhotoPlaceholder.astro";
 import { services, site, phoneHref } from "../../data/site";
 import { servicePages } from "../../data/servicePages";
@@ -37,7 +38,7 @@ const tile =
 
 <BaseLayout title={`${service.title} | Axial Nettoyage`} description={page.seo}>
   <!-- 1. Hero: text + photo -->
-  <section class:list={[sectionX, "pt-16 pb-20 md:pt-24 md:pb-28"]}>
+  <section class:list={[sectionX, "pt-16 pb-28 md:pt-24 md:pb-40"]}>
     <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
       <div>
         <p class={eyebrow}>{page.eyebrow}</p>
@@ -73,24 +74,15 @@ const tile =
   </section>
 
   <!-- 2. What's included -->
-  <section class:list={[sectionX, "pb-20 md:pb-28"]}>
+  <section class:list={[sectionX, "pb-28 md:pb-40"]}>
     <h2 class="text-3xl leading-tight font-semibold text-balance md:text-4xl">Ce que comprend la prestation</h2>
     <p class="mt-4 max-w-2xl text-lg text-pretty text-ink/70">{fr(page.includedIntro)}</p>
-    <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {page.included.map((item) => (
-        <li class="flex gap-4 rounded-3xl border border-white bg-white/70 p-6 shadow-[0_18px_40px_-22px_rgb(22_50_79/0.3)]">
-          <span class={tile}><Icon name={item.icon} class="size-6" /></span>
-          <div>
-            <h3 class="font-heading text-lg font-semibold text-balance">{item.title}</h3>
-            <p class="mt-1 text-pretty text-ink/70">{fr(item.text)}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
+    <!-- Soap bubbles instead of cards (see Bubbles.astro) -->
+    <Bubbles items={page.included} />
   </section>
 
   <!-- 3. What's agreed with you: blue glass band -->
-  <section class:list={[sectionX, "pb-20 md:pb-28"]}>
+  <section class:list={[sectionX, "pb-28 md:pb-40"]}>
     <div class="relative isolate overflow-hidden rounded-4xl bg-linear-to-br from-primary to-[#25629a] px-6 py-14 text-white shadow-[0_24px_60px_-24px_rgb(22_50_79/0.6)] md:px-12 md:py-16">
       <div class="absolute -top-24 -right-24 -z-10 size-72 rounded-full bg-[#c6e47a]/30 blur-3xl" aria-hidden="true"></div>
       <h2 class="text-3xl leading-tight font-semibold text-balance md:text-4xl">Ce qui se règle avec vous</h2>
@@ -112,7 +104,7 @@ const tile =
   </section>
 
   <!-- 4. FAQ -->
-  <Faq title="Questions fréquentes" intro={page.faqIntro} items={page.faq} />
+  <Faq title="Questions fréquentes" intro={page.faqIntro} items={page.faq} spacing="pb-28 md:pb-40" />
 
   <!-- 5. Final call to action -->
   <CtaBand
