@@ -1,0 +1,47 @@
+---
+// Round "call us" sticker (a tel: link), the partner of the scalloped
+// DevisBadge. Glossy brand-blue disc, thick white edge like a real sticker,
+// a phone icon only (smaller than the badge), a glint sweeping across.
+// Tilted the other way from the badge; straightens up and grows on hover.
+import { Icon } from "astro-icon/components";
+import { site, phoneHref } from "../data/site";
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<!-- Outer div takes the position classes from outside (like DevisBadge) -->
+<div class={className}>
+  <a
+    href={phoneHref}
+    aria-label={`Appeler Axial Nettoyage au ${site.phone}`}
+    class="phone-sticker relative flex size-16 -rotate-8 items-center justify-center overflow-hidden rounded-full bg-linear-to-b from-secondary to-primary text-white ring-4 ring-white backface-hidden shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_14px_24px_-10px_rgb(22_50_79/0.55)] transition duration-300 hover:scale-110 hover:rotate-0"
+  >
+    <!-- Soft light spot, top left -->
+    <span class="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_32%_24%,rgb(255_255_255/0.45),transparent_50%)]" aria-hidden="true"></span>
+    <!-- Icon only: the number is read out by the aria-label -->
+    <Icon name="tabler:phone" class="relative size-7" />
+  </a>
+</div>
+
+<style>
+  /* Glint: a band of light crossing the sticker, then a pause (every 4.5 s) */
+  .phone-sticker::after {
+    content: "";
+    position: absolute;
+    inset: -10% auto -10% 0;
+    width: 35%;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+    transform: skewX(-20deg) translateX(-200%);
+    animation: phone-glint 4.5s ease-in-out infinite 1.2s;
+  }
+  @keyframes phone-glint {
+    0% { transform: skewX(-20deg) translateX(-200%); }
+    22%, 100% { transform: skewX(-20deg) translateX(450%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .phone-sticker::after { display: none; }
+  }
+</style>

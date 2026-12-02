@@ -1,0 +1,127 @@
+---
+// "Ce que comprend la prestation" as soap bubbles (service pages).
+// - Round bubbles, slightly different sizes, rainbow soap film on the rim
+//   that slowly swirls, two light reflections, gentle float
+// - The icon is a glossy bead sitting on the rim, a different colour and
+//   position on each bubble
+// - Honeycomb on large screens (middle column lower), stacked on phones
+// Hover: the bubble stops floating and grows a little, to read it easily.
+import { Icon } from "astro-icon/components";
+import { fr } from "../lib/layout";
+
+interface Props {
+  items: { icon: string; title: string; text: string }[];
+}
+const { items } = Astro.props;
+
+// Small size variations only (a big spread looked random)
+const sizes = [280, 266, 284, 270, 282, 266];
+// Where each icon bead sits on the rim (degrees: 0 = right, -90 = top)
+const angles = [-140, -45, -120, -35, -150, -60];
+// Bead colours: glossy gradients; light ones get a dark icon
+const beads = [
+  "from-secondary to-primary text-white",
+  "from-[#d4ec8e] to-accent text-ink",
+  "from-[#9fd8f5] to-secondary text-white",
+  "from-[#9ee9e4] to-[#3aa6b9] text-white",
+  "from-[#c9b8f5] to-[#8b74d9] text-white",
+  "from-[#ffe7a6] to-[#f2b84b] text-ink",
+];
+// Honeycomb: the middle column sits lower
+const columnShift = ["", "lg:translate-y-24", ""];
+---
+
+<ul class="mx-auto mt-16 grid max-w-5xl place-items-center gap-x-6 gap-y-10 lg:grid-cols-3 lg:pb-24 sm:grid-cols-2">
+  {
+    items.map((item, i) => {
+      const angle = (angles[i % angles.length] * Math.PI) / 180;
+      // Bead position on the circle, in % of the bubble
+      const x = 50 + 50 * Math.cos(angle);
+      const y = 50 + 50 * Math.sin(angle);
+      const size = sizes[i % sizes.length];
+      return (
+        <li class:list={[columnShift[i % 3]]}>
+          <div
+            class="bubble relative flex flex-col items-center justify-center rounded-full px-[15%] text-center"
+            style={`width:${size}px;height:${size}px;animation-duration:${7 + (i % 3) * 1.6}s;animation-delay:-${i * 1.7}s`}
+          >
+            <span class="bubble-film" aria-hidden="true" />
+            <span class="bubble-shine absolute top-[13%] left-[20%] h-[16%] w-[30%] rotate-[-30deg]" aria-hidden="true" />
+            <span class="bubble-shine absolute right-[19%] bottom-[14%] h-[6%] w-[12%] rotate-[-30deg] opacity-70" aria-hidden="true" />
+
+            <span
+              class:list={["bead absolute flex size-14 -translate-1/2 items-center justify-center rounded-full bg-linear-to-br", beads[i % beads.length]]}
+              style={`left:${x.toFixed(1)}%;top:${y.toFixed(1)}%`}
+            >
+              <Icon name={item.icon} class="relative size-6" />
+            </span>
+
+            <h3 class="relative font-heading text-lg leading-snug font-semibold text-balance">{item.title}</h3>
+            <p class="relative mt-1.5 text-sm leading-snug text-pretty text-ink/70">{fr(item.text)}</p>
+          </div>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  /* The bubble: nearly clear, a touch frosted in the middle for reading */
+  .bubble {
+    background: radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.55) 0 45%, rgb(255 255 255 / 0.2) 70%, rgb(255 255 255 / 0.05) 100%);
+    backdrop-filter: blur(6px);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.7),
+      inset 0 0 30px rgb(255 255 255 / 0.5),
+      0 30px 50px -30px rgb(22 50 79 / 0.35);
+    animation: bubble-float ease-in-out infinite alternate;
+    transition: scale 0.4s ease;
+  }
+  .bubble:hover {
+    animation-play-state: paused;
+    scale: 1.05;
+  }
+  /* Soap film: a rainbow masked to the rim, slowly swirling */
+  .bubble-film {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: conic-gradient(from 210deg, #a8cf45, #7fe3e0, #559fdc, #9b7fe0, #f3a6d8, #ffe08a, #a8cf45);
+    mask: radial-gradient(closest-side, transparent 72%, rgb(0 0 0 / 0.35) 86%, black 98%, transparent 100%);
+    opacity: 0.55;
+    filter: blur(1px) saturate(1.2);
+    animation: film-turn 14s linear infinite;
+  }
+  .bubble-shine {
+    border-radius: 9999px;
+    background: linear-gradient(to bottom, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.2));
+    filter: blur(1.5px);
+  }
+  /* Icon bead: white rim, shadow, soft light spot top left */
+  .bead {
+    box-shadow:
+      0 0 0 3px rgb(255 255 255 / 0.85),
+      inset 0 -4px 8px rgb(0 0 0 / 0.12),
+      0 10px 22px -8px rgb(22 50 79 / 0.5);
+  }
+  .bead::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.25) 22%, transparent 50%);
+  }
+  @keyframes bubble-float {
+    from { translate: 0 8px; }
+    to { translate: 0 -12px; }
+  }
+  @keyframes film-turn {
+    to { rotate: 360deg; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bubble,
+    .bubble-film {
+      animation: none;
+    }
+  }
+</style>

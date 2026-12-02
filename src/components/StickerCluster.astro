@@ -1,0 +1,129 @@
+---
+// A deliberate cluster of stickers, like on a laptop lid:
+// - the scalloped "Devis gratuit" badge, the biggest, in the middle
+// - the round phone sticker overlapping its bottom right edge (on top)
+// - a "Réponse sous 24 h" pill peeking out behind its top right
+// - a small sparkle sticker overlapping its bottom left
+// Each one has its own angle; all straighten up and grow on hover.
+// Positions are in px inside a fixed-size box, so the composition never
+// shifts; the box itself is centred by the parent.
+import { Icon } from "astro-icon/components";
+import DevisBadge from "./DevisBadge.astro";
+import PhoneSticker from "./PhoneSticker.astro";
+import FloatBubble from "./FloatBubble.astro";
+
+interface Props {
+  class?: string;
+  // false = no arrows (the preview page draws its own options)
+  arrows?: boolean;
+}
+const { class: className, arrows = true } = Astro.props;
+
+// Look shared by the small paper stickers: white, thick edge, soft shadow
+const paper =
+  "ring-4 ring-white backface-hidden shadow-[0_12px_22px_-10px_rgb(22_50_79/0.5)] transition duration-300 hover:scale-110 hover:rotate-0";
+// Symmetrical 4-point sparkle with thin, sharp points (the curves pass
+// close to the centre, so the arms are long and slim)
+const star = "M0 -24 Q1.6 -1.6 24 0 Q1.6 1.6 0 24 Q-1.6 1.6 -24 0 Q-1.6 -1.6 0 -24Z";
+---
+
+<div class:list={["relative mx-auto h-64 w-[22rem]", className]}>
+  <!-- Behind: the pill, peeking out at the top right of the badge -->
+  <p
+    class:list={[
+      paper,
+      "absolute top-10 left-[9.5rem] z-0 flex rotate-[7deg] items-center gap-1.5 rounded-full bg-white px-4 py-2 font-heading text-sm font-semibold whitespace-nowrap text-primary",
+    ]}
+  >
+    <Icon name="tabler:clock" class="size-4" />
+    Réponse sous 24&nbsp;h
+  </p>
+
+  <!-- Middle: the badge (it tilts itself 12°) -->
+  <DevisBadge class="absolute top-12 left-16 z-10" />
+
+  <!-- On top: the phone sticker, overlapping the badge's bottom right -->
+  <PhoneSticker class="absolute top-37 left-46 z-20" />
+
+  <!-- On top: option 4, the iridescent die-cut sparkle on the badge's bottom left -->
+  <svg
+    viewBox="-30 -30 60 60"
+    class="sparkle-sticker absolute top-33 left-8 z-20 size-18 -rotate-12"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="sparkle-iridescent" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#a8cf45" />
+        <stop offset="0.3" stop-color="#7fe3e0" />
+        <stop offset="0.55" stop-color="#559fdc" />
+        <stop offset="0.8" stop-color="#9b7fe0" />
+        <stop offset="1" stop-color="#f3a6d8" />
+      </linearGradient>
+      <radialGradient id="sparkle-shine" cx="0.35" cy="0.3" r="0.5">
+        <stop offset="0" stop-color="white" stop-opacity="0.75" />
+        <stop offset="1" stop-color="white" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <path
+      d={star}
+      transform="scale(1.02)"
+      fill="url(#sparkle-iridescent)"
+      stroke="white"
+      stroke-width="6"
+      stroke-linejoin="round"
+      paint-order="stroke"
+    />
+    <path d={star} transform="scale(1.02)" fill="url(#sparkle-shine)" />
+    <path
+      d={star}
+      transform="translate(15 -18) scale(0.34)"
+      fill="white"
+      stroke="white"
+      stroke-width="10"
+      stroke-linejoin="round"
+    />
+  </svg>
+
+  <!-- Two small soap bubbles in the gap between the pill, the badge and
+       the phone, as if they had just floated off the badge -->
+  <FloatBubble class="absolute top-[5.5rem] left-[13.25rem] z-20 size-11" />
+  <FloatBubble class="absolute top-[4.9rem] left-[16.25rem] z-20 size-6" delay={2.5} />
+
+  <!-- Two hand-drawn arrows with "Cliquez !", pointing at the badge (left)
+       and at the phone (right). Drawn on a bigger area than the cluster box:
+       the box's top left corner is at (160, 20) in this drawing.
+       Decorative, and only from md up (no room on phones) -->
+  {arrows && (
+  <svg
+    viewBox="0 0 680 300"
+    class="pointer-events-none absolute top-[-20px] left-[-160px] hidden h-[300px] w-[680px] md:block"
+    aria-hidden="true"
+  >
+    <!-- Thin, short strokes with a small loop, like a quick doodle -->
+    <g fill="none" stroke="#317bb9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Left: from the label, a little loop, then into the badge -->
+      <path d="M138 88 C 118 126, 162 144, 170 120 C 176 102, 152 106, 160 126 C 168 144, 190 138, 206 132" />
+      <path d="M196 124 L207 132 L196 141" />
+      <!-- Right: from the label, a little loop, then into the phone -->
+      <path d="M560 142 C 570 186, 524 196, 516 172 C 510 154, 534 154, 530 176 C 526 198, 470 202, 430 199" />
+      <path d="M442 189 L429 198 L443 206" />
+    </g>
+    <!-- "Cliquez !" in the brand font, slightly tilted -->
+    <g class="font-heading" font-size="20" font-weight="700" fill="#317bb9">
+      <text x="96" y="76" transform="rotate(-8 96 76)">Cliquez&nbsp;!</text>
+      <text x="520" y="128" transform="rotate(7 520 128)">Appelez&nbsp;!</text>
+    </g>
+  </svg>
+  )}
+</div>
+
+<style is:global>
+  .sparkle-sticker {
+    filter: drop-shadow(0 6px 8px rgb(22 50 79 / 0.35));
+    transition: scale 0.3s ease, rotate 0.3s ease;
+  }
+  .sparkle-sticker:hover {
+    scale: 1.1;
+    rotate: 0deg;
+  }
+</style>

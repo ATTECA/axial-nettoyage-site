@@ -1,0 +1,40 @@
+---
+// A small free soap bubble, floating gently (decorative).
+// Same soap film as the big bubbles (Bubbles.astro): clear middle, rainbow
+// rim, a light spot top left. Used in pairs, a bigger one and a smaller one,
+// sprinkled on the service pages like stickers.
+// Size and position come from outside: <FloatBubble class="absolute -top-8 -left-6 size-16" />
+// delay: shifts the float so two bubbles never move together.
+interface Props {
+  class?: string;
+  delay?: number;
+}
+const { class: className, delay = 0 } = Astro.props;
+---
+
+<span
+  class:list={["float-bubble pointer-events-none", className]}
+  style={delay ? `animation-delay:-${delay}s` : undefined}
+  aria-hidden="true"
+></span>
+
+<style>
+  .float-bubble {
+    border-radius: 9999px;
+    background:
+      radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.9), transparent 22%),
+      radial-gradient(closest-side, rgb(255 255 255 / 0.15) 70%, rgb(127 227 224 / 0.5) 86%, rgb(155 127 224 / 0.6) 96%, transparent 100%);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.8),
+      0 10px 20px -10px rgb(22 50 79 / 0.4);
+    backdrop-filter: blur(2px);
+    animation: float-bubble 6s ease-in-out infinite alternate;
+  }
+  @keyframes float-bubble {
+    from { translate: 0 6px; }
+    to { translate: 0 -10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .float-bubble { animation: none; }
+  }
+</style>

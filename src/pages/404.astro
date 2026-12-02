@@ -1,0 +1,51 @@
+---
+// "Page introuvable": shown by Cloudflare for any address that doesn't exist
+// (a typo, an old link…). Same look as the /devis and /contact intro card,
+// with a light touch of humour, the way back home, and the services.
+import { Icon } from "astro-icon/components";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TitleStreak from "../components/TitleStreak.astro";
+import { services } from "../data/site";
+import { sectionX, gradientText } from "../lib/layout";
+import { glossy, glossyBlue, glossyWhite, arrow } from "../lib/buttons";
+---
+
+<BaseLayout
+  title="Page introuvable | Axial Nettoyage"
+  description="Cette page n’existe pas ou plus. Retrouvez nos services de nettoyage pour les entreprises à Montpellier et dans l’Hérault."
+>
+  <section class:list={[sectionX, "pt-16 pb-28 md:pt-24 md:pb-40"]}>
+    <div class="rounded-4xl border border-white bg-linear-to-br from-white/80 to-powder/40 px-6 py-14 text-center shadow-[0_24px_60px_-24px_rgb(22_50_79/0.3)] md:py-20">
+      <p class:list={[gradientText, "font-heading text-8xl leading-none font-bold md:text-9xl"]}>404</p>
+      <h1 class="mt-6 text-3xl leading-tight font-semibold text-balance md:text-5xl">Cette page est introuvable</h1>
+      <TitleStreak class="mx-auto mt-5 w-fit" />
+      <p class="mx-auto mt-6 max-w-2xl text-lg text-pretty text-ink/70">
+        Nous l’avons peut-être nettoyée un peu trop bien. Le lien est sans doute ancien ou mal recopié&nbsp;:
+        tout le reste du site est bien là.
+      </p>
+      <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href="/" class:list={[glossy, glossyBlue, "flex justify-center px-7 py-3.5"]}>
+          Retour à l’accueil
+          <Icon name="tabler:arrow-right" class={arrow} />
+        </a>
+        <a href="/devis" class:list={[glossy, glossyWhite, "flex justify-center px-7 py-3.5"]}>Demander un devis</a>
+      </div>
+
+      <!-- The services, in case that's what the visitor was looking for -->
+      <p class="mt-14 font-heading text-sm font-semibold tracking-widest text-primary uppercase">Nos services</p>
+      <ul class="mx-auto mt-4 flex max-w-4xl flex-wrap justify-center gap-2.5">
+        {services.map((service) => (
+          <li>
+            <a
+              href={`/services/${service.slug}`}
+              class="inline-flex items-center gap-2 rounded-full border border-white bg-white/70 px-4 py-2 font-heading text-sm font-semibold text-ink shadow-[0_6px_16px_-8px_rgb(22_50_79/0.35)] transition hover:-translate-y-0.5 hover:text-primary"
+            >
+              <Icon name={service.icon} class="size-4 text-primary" />
+              {service.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

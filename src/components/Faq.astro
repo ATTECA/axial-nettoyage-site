@@ -9,13 +9,15 @@ interface Props {
   title: string;
   intro: string;
   items: { q: string; a: string }[];
+  // Bottom spacing (default: the one used on /devis and /contact)
+  spacing?: string;
 }
 
-const { title, intro, items } = Astro.props;
+const { title, intro, items, spacing = "pb-20 md:pb-28" } = Astro.props;
 
 ---
 
-<section class:list={[sectionX, "pb-20 md:pb-28"]}>
+<section class:list={[sectionX, spacing]}>
   <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
     <div>
       <h2 class="text-3xl leading-tight font-semibold text-balance md:text-4xl">{title}</h2>

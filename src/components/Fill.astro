@@ -1,0 +1,17 @@
+---
+// A company detail on the legal pages. Shows the value; while it's still
+// empty in site.ts, shows a highlighted "à compléter : <what>" instead, so a
+// missing detail can't go unnoticed.
+// Usage: <Fill value={legal.siret} what="numéro SIRET" />
+interface Props {
+  value: string;
+  what: string;
+}
+const { value, what } = Astro.props;
+---
+
+{value ? (
+  <Fragment>{value}</Fragment>
+) : (
+  <mark class="rounded-md bg-[#fde68a] px-1.5 py-0.5 font-semibold text-ink">à compléter&nbsp;: {what}</mark>
+)}
