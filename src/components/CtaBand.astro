@@ -6,7 +6,7 @@
 import { Icon } from "astro-icon/components";
 import { site, phoneHref } from "../data/site";
 import { glossy, glossyLime, glossyWhite, arrow, sticker } from "../lib/buttons";
-import { sectionX } from "../lib/layout";
+import { sectionX, fr } from "../lib/layout";
 import Sparkles from "./Sparkles.astro";
 import Sparkle from "./Sparkle.astro";
 import SectionWave from "./SectionWave.astro";
@@ -23,7 +23,10 @@ interface Props {
   photo?: boolean;
 }
 
-const { eyebrow, title, text, phone = false, photo = false } = Astro.props;
+const { eyebrow, title: rawTitle, text: rawText, phone = false, photo = false } = Astro.props;
+// Non-breaking space before ? ! : ; (French typography)
+const title = fr(rawTitle);
+const text = fr(rawText);
 ---
 
 <!-- Same space above and below the card. Above, the previous section's
