@@ -16,8 +16,12 @@ interface Props {
   class?: string;
   // false = no arrows (the preview page draws its own options)
   arrows?: boolean;
+  // true = the phone version of the arrows: drawn inside the box (no room
+  // on the sides), "Cliquez !" top left, "Appelez !" bottom right, and
+  // shown on every screen size. Give the box h-72 so the labels fit.
+  phoneArrows?: boolean;
 }
-const { class: className, arrows = true } = Astro.props;
+const { class: className, arrows = true, phoneArrows = false } = Astro.props;
 
 // Look shared by the small paper stickers: white, thick edge, soft shadow
 const paper =
@@ -93,7 +97,32 @@ const star = "M0 -24 Q1.6 -1.6 24 0 Q1.6 1.6 0 24 Q-1.6 1.6 -24 0 Q-1.6 -1.6 0 -
        and at the phone (right). Drawn on a bigger area than the cluster box:
        the box's top left corner is at (160, 20) in this drawing.
        Decorative, and only from md up (no room on phones) -->
-  {arrows && (
+  {phoneArrows && (
+  <svg
+    viewBox="0 0 352 288"
+    class="pointer-events-none absolute inset-x-0 top-0 h-72 w-full overflow-visible"
+    aria-hidden="true"
+  >
+    <!-- Filled, notched arrowhead that turns with the end of the curve -->
+    <defs>
+      <marker id="cluster-arrow-head" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="7" markerHeight="7" orient="auto" markerUnits="strokeWidth">
+        <path d="M0 0 L12 6 L0 12 L3.5 6 Z" fill="#317bb9" />
+      </marker>
+    </defs>
+    <g fill="none" stroke="#317bb9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#cluster-arrow-head)">
+      <!-- From "Cliquez !" (top left), a little loop, into the badge -->
+      <path d="M30 40 C 20 74, 50 88, 56 74 C 62 60, 42 62, 46 80 C 50 98, 58 104, 68 108" />
+      <!-- From "Appelez !" (bottom right), a little loop, into the phone -->
+      <path d="M300 236 C 312 208, 282 196, 276 212 C 270 228, 298 224, 292 206 C 286 190, 272 184, 258 184" />
+    </g>
+    <g class="font-heading" font-size="20" font-weight="700" fill="#317bb9">
+      <text x="8" y="28" transform="rotate(-8 8 28)">Cliquez&nbsp;!</text>
+      <text x="258" y="262" transform="rotate(6 258 262)">Appelez&nbsp;!</text>
+    </g>
+  </svg>
+  )}
+
+  {arrows && !phoneArrows && (
   <svg
     viewBox="0 0 680 300"
     class="pointer-events-none absolute top-[-20px] left-[-160px] hidden h-[300px] w-[680px] md:block"
