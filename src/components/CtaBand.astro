@@ -9,6 +9,7 @@ import { glossy, glossyLime, glossyWhite, arrow, sticker } from "../lib/buttons"
 import { sectionX, fr } from "../lib/layout";
 import Sparkles from "./Sparkles.astro";
 import Sparkle from "./Sparkle.astro";
+import StickerCluster from "./StickerCluster.astro";
 import SectionWave from "./SectionWave.astro";
 import { Image } from "astro:assets";
 import soapPhoto from "../assets/vitre-savon-texte.jpg";
@@ -21,18 +22,71 @@ interface Props {
   phone?: boolean;
   // true = the soapy window photo replaces the sparkles
   photo?: boolean;
+  // Phones only (card without photo): the words of the title to underline
+  // with the lime marker stroke, and a shorter text
+  highlight?: string;
+  mobileText?: string;
 }
 
-const { eyebrow, title: rawTitle, text: rawText, phone = false, photo = false } = Astro.props;
+const { eyebrow, title: rawTitle, text: rawText, phone = false, photo = false, highlight, mobileText } = Astro.props;
 // Non-breaking space before ? ! : ; (French typography)
 const title = fr(rawTitle);
 const text = fr(rawText);
+
+// Phone title: the part before the highlighted words, then those words
+const cut = highlight ? title.lastIndexOf(highlight) : -1;
+const titleStart = cut >= 0 ? title.slice(0, cut).trimEnd() : title;
 ---
 
 <!-- Same space above and below the card. Above, the previous section's
      bottom padding adds up with this pt (80+40 / 112+56), so pb matches
      that total and the card sits exactly in the middle -->
-<section class:list={[sectionX, "pt-10 pb-30 md:pt-14 md:pb-42", photo && "relative isolate"]}>
+<!-- Photo card: hidden below md (max-md:hidden). On phones it's the last
+     tile of the services grid instead (see Services.astro) -->
+<!-- Card without photo, on phones: no card, no twinkling stars (see the
+     PHONES block below), so less space around it (pt-4 pb-14) -->
+<section class:list={[sectionX, photo ? "relative isolate pt-10 pb-30 max-md:hidden md:pt-14 md:pb-42" : "pt-4 pb-14 md:pt-14 md:pb-42"]}>
+  {/*
+    PHONES (md:hidden), card without photo only: on the light background,
+    centred: the title with a lime marker stroke behind the highlighted
+    words + a sparkle, a short text, then the sticker cluster (Devis
+    gratuit badge + phone sticker, same as on /devis) with its phone
+    arrows, at 85 %.
+  */}
+  {!photo && (
+    <div class="text-center md:hidden">
+      <!-- One line (whitespace-nowrap), smaller and semibold: lighter, and
+           it sits neatly above the centred stickers -->
+      <h2 class="text-[1.6rem] leading-tight font-semibold whitespace-nowrap">
+        {titleStart}{" "}
+        {cut >= 0 && (
+          <span>
+            <!-- The marker stroke: a lime band, skewed, behind the lower half
+                 of the words; the whole thing tilted a little (-rotate-2) -->
+            <span class="relative inline-block -rotate-2">
+              <span class="absolute inset-x-[-0.15em] bottom-[0.08em] h-[0.42em] -skew-x-6 rounded-sm bg-accent/70" aria-hidden="true" />
+              <span class="relative">{highlight}</span>
+              <!-- Sparkle just off the top right corner of the words, outside
+                   the marker stroke (absolute: doesn't push the centring) -->
+              <Sparkle class="absolute -top-3 -right-7 size-6" />
+            </span>
+          </span>
+        )}
+      </h2>
+      <!-- No text on phones: the title + stickers say it all -->
+      {mobileText && <p class="mt-4 text-base text-pretty text-ink/70">{fr(mobileText)}</p>}
+
+      <!-- The cluster box is 352 × 288 px: scaled to 85 % from its top
+           centre, in a box shrunk to match (288 × 0.85 = 245 px).
+           -mx-6: it may use the full phone width -->
+      <div class="relative -mx-6 mt-4 h-[245px]">
+        <div class="absolute top-0 left-1/2 w-[22rem] origin-top -translate-x-1/2 scale-85">
+          <StickerCluster phoneArrows class="h-72 w-[22rem]" />
+        </div>
+      </div>
+    </div>
+  )}
+
   <!-- Photo card only: a sky-blue swell behind it (different shape and
        colour from the "Matériel" wave, so the two don't look copied) -->
   {/* -translate-y-24: moved up 6rem, so the crest shows above the card
@@ -47,7 +101,7 @@ const text = fr(rawText);
       // Without the photo: normal padding around the text.
       photo
         ? "mx-auto aspect-2624/1632 max-w-2xl"
-        : "mx-auto max-w-5xl px-6 py-16 md:px-12 md:py-20",
+        : "mx-auto max-w-5xl px-6 py-16 max-md:hidden md:px-12 md:py-20",
     ]}
   >
     <!-- Soft light spots in the corners: lime glow top right, light blue bottom left -->

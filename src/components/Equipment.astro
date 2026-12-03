@@ -10,7 +10,8 @@ import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import PhotoPlaceholder from "./PhotoPlaceholder.astro";
 import SectionWave from "./SectionWave.astro";
-import { sectionX } from "../lib/layout";
+import Sparkle from "./Sparkle.astro";
+import { sectionX, gradientText } from "../lib/layout";
 
 // All the photos in src/assets/equipment/, found by name (photo: "autolaveuse"
 // = autolaveuse.jpg). No photo = placeholder with the icon.
@@ -54,28 +55,104 @@ const machines = [
 // Time on each machine, in ms. The progress bar's CSS animation uses the
 // same value (passed as --eq-time below)
 const duration = 1875;
+// Phones: longer, the text is on the photo and needs reading time
+const phoneDuration = 4000;
 
 const tile =
   "flex size-11 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-secondary to-primary text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_8px_18px_-8px_rgb(49_123_185/0.7)]";
 ---
 
 <!-- relative isolate: the blue wave sits at the top, behind the content.
-     pt-56: the title starts lower, where the blue has faded -->
-<section class:list={[sectionX, "relative isolate pt-56 pb-20 md:pb-28"]}>
-  <SectionWave shape="slope" />
-  <div class="mx-auto max-w-2xl text-center">
-    <h2 class="text-4xl leading-tight font-semibold text-balance md:text-5xl">
+     pt-56: the title starts lower, where the blue has faded.
+     Phones (below md): the wave is half as tall (h-40) and the title
+     closer (pt-40, just where the blue has faded), left-aligned, with a
+     shorter title and text (the max-md:hidden bits only show from md up) -->
+<section class:list={[sectionX, "relative isolate pt-40 pb-20 md:pt-56 md:pb-28"]}>
+  <SectionWave shape="slope" class="max-md:h-40!" />
+  <div class="md:mx-auto md:max-w-2xl md:text-center">
+    <!-- Phones: shorter, smaller (cuts cleanly on 4 lines), the key words in
+         the blue -> lime gradient + the logo's sparkles, like the other
+         section titles there -->
+    <h2 class="text-[1.75rem] leading-tight font-semibold md:hidden">
+      Du <span class={gradientText}>matériel professionnel</span><Sparkle class="ml-1 size-6 -translate-y-3" />{" "}
+      adapté à chaque local
+    </h2>
+    <!-- From md up: unchanged -->
+    <h2 class="hidden text-5xl leading-tight font-semibold text-balance md:block">
       Du matériel professionnel, adapté à chaque type de local
     </h2>
-    <p class="mt-5 text-lg text-pretty text-ink/70">
-      Chaque surface demande le bon outil. Nous choisissons le matériel selon
-      votre revêtement, la taille de vos locaux et la fréquence d’entretien,
-      pour un résultat impeccable et des interventions plus rapides.
+    <p class="mt-4 text-base text-pretty text-ink/70 md:mt-5 md:text-lg">
+      <span class="max-md:hidden">Chaque surface demande le bon outil.{" "}</span>
+      Nous choisissons le matériel selon votre revêtement, la taille de vos
+      locaux et la fréquence d’entretien<span class="md:hidden">.</span><span class="max-md:hidden">,
+      pour un résultat impeccable et des interventions plus rapides.</span>
     </p>
   </div>
 
+  <!--
+    PHONES (md:hidden): one photo with the machine's name + text on a dark
+    fade at its bottom, and 4 icon buttons below. Changes on its own every
+    4 s (time to read) with a simple fade; a thin bar fills under the
+    active button. Tapping a button shows that machine right away.
+  -->
+  <div class="mt-8 md:hidden" data-eqm data-duration={phoneDuration} style={`--eqm-time: ${phoneDuration}ms`}>
+    <div class="relative isolate aspect-4/3 overflow-hidden rounded-3xl bg-ink shadow-[0_24px_50px_-24px_rgb(22_50_79/0.5)]">
+      <!-- The photos, stacked in their own layer (isolate): the new one is
+           put on top and fades in over the previous one -->
+      <div class="absolute inset-0 isolate">
+        {
+          machines.map((m, i) => (
+            <div class="eqm-panel absolute inset-0" data-panel={i}>
+              {photoFor(m.photo) ? (
+                <Image
+                  src={photoFor(m.photo)!}
+                  alt=""
+                  widths={[480, 800]}
+                  sizes="100vw"
+                  class:list={["size-full object-cover", m.position]}
+                />
+              ) : (
+                <PhotoPlaceholder icon={m.icon} class="size-full rounded-none" />
+              )}
+            </div>
+          ))
+        }
+      </div>
+      <span class="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-linear-to-t from-ink/90 via-ink/40 to-transparent"></span>
+      <!-- All 4 texts in the same grid cell: the box keeps the height of the
+           longest, so the photo's text never jumps -->
+      <div class="absolute inset-x-0 bottom-0 grid p-4 text-white" aria-live="polite">
+        {
+          machines.map((m, i) => (
+            <div class="eqm-text col-start-1 row-start-1 self-end" data-text={i}>
+              <h3 class="font-heading text-lg font-semibold">{m.title}</h3>
+              <p class="mt-1 text-sm text-pretty text-white/85">{m.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="mt-4 grid grid-cols-4 gap-2 rounded-2xl bg-white/70 p-1.5 shadow-[0_12px_28px_-16px_rgb(22_50_79/0.4)]">
+      {
+        machines.map((m, i) => (
+          <button
+            type="button"
+            data-tab={i}
+            aria-label={m.title}
+            class="eqm-tab relative flex h-12 items-center justify-center overflow-hidden rounded-xl text-primary transition"
+          >
+            <Icon name={m.icon} class="size-6" />
+            <span class="eqm-progress absolute inset-x-3 bottom-1.5 h-0.5 origin-left rounded-full bg-white/90" />
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- FROM md UP (hidden md:grid): the list + big photo -->
   <div
-    class="mt-14 grid items-center gap-8 md:mt-16 lg:grid-cols-[2fr_3fr] lg:gap-12"
+    class="mt-14 hidden items-center gap-8 md:mt-16 md:grid lg:grid-cols-[2fr_3fr] lg:gap-12"
     data-eq
     data-duration={duration}
     style={`--eq-time: ${duration}ms`}
@@ -213,6 +290,51 @@ const tile =
     }
   }
 
+  /* ---- Phone version ---- */
+  /* Active button: glossy blue */
+  .eqm-tab[data-active] {
+    background: linear-gradient(to bottom right, var(--color-secondary), var(--color-primary));
+    color: white;
+    box-shadow: 0 8px 18px -8px rgb(49 123 185 / 0.7);
+  }
+  .eqm-progress {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  .eqm-tab[data-active] .eqm-progress {
+    opacity: 1;
+    animation: eq-fill var(--eqm-time) linear forwards;
+  }
+  [data-eqm][data-paused] .eqm-progress {
+    animation-play-state: paused;
+  }
+  /* Text: fades in and rises a little, once the photo is mostly in */
+  .eqm-text {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .eqm-text[data-active] {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.4s;
+  }
+  /* Photos: the new one fades in on top; the old one stays under it */
+  .eqm-panel {
+    opacity: 0;
+  }
+  .eqm-panel[data-shown] {
+    opacity: 1;
+  }
+  .eqm-panel[data-run] {
+    animation: eqm-fade 0.9s ease both;
+  }
+  @keyframes eqm-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
   /* People who turn off animations: simple swap, no zoom, no wipe line */
   @media (prefers-reduced-motion: reduce) {
     .eq-panel {
@@ -231,6 +353,15 @@ const tile =
       transform: none;
     }
     .eq-squeegee {
+      display: none;
+    }
+    .eqm-panel[data-run] {
+      animation: none;
+    }
+    .eqm-text {
+      transition: none;
+    }
+    .eqm-progress {
       display: none;
     }
   }
@@ -297,5 +428,61 @@ const tile =
     }
 
     show(0);
+  });
+
+  // Phone version: same idea, simple fade, 4 s per machine
+  document.querySelectorAll<HTMLElement>("[data-eqm]").forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLElement>("[data-tab]")];
+    const panels = [...root.querySelectorAll<HTMLElement>("[data-panel]")];
+    const texts = [...root.querySelectorAll<HTMLElement>("[data-text]")];
+    const duration = Number(root.dataset.duration);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let current = -1;
+    let elapsed = 0;
+    let z = 1;
+
+    // Remove then re-add an attribute, so its CSS animation starts over
+    const restart = (el: HTMLElement, attr: string, on: boolean) => {
+      el.removeAttribute(attr);
+      void el.offsetWidth;
+      if (on) el.setAttribute(attr, "");
+    };
+
+    const show = (i: number, first = false) => {
+      if (i === current) return;
+      current = i;
+      elapsed = 0;
+      tabs.forEach((t, k) => restart(t, "data-active", k === i));
+      texts.forEach((t, k) => restart(t, "data-active", k === i));
+      const panel = panels[i];
+      panels.forEach((p) => p.removeAttribute("data-run"));
+      panel.style.zIndex = String(++z); // on top of the previous photo
+      panel.setAttribute("data-shown", "");
+      if (!first) restart(panel, "data-run", true);
+      // Once it has faded in, hide the others
+      setTimeout(() => panels.forEach((p) => p !== panels[current] && p.removeAttribute("data-shown")), 950);
+    };
+
+    tabs.forEach((t, k) => t.addEventListener("click", () => show(k)));
+
+    // Autoplay, only while on screen (and never for people who turn off animations)
+    let paused = true;
+    root.setAttribute("data-paused", "");
+    setInterval(() => {
+      if (paused) return;
+      elapsed += 100;
+      if (elapsed >= duration) show((current + 1) % tabs.length);
+    }, 100);
+    if (!reduce) {
+      new IntersectionObserver(
+        ([entry]) => {
+          paused = !entry.isIntersecting;
+          root.toggleAttribute("data-paused", paused);
+        },
+        { threshold: 0.4 },
+      ).observe(root);
+    }
+
+    show(0, true);
   });
 </script>

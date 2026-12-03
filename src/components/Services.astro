@@ -7,7 +7,8 @@ import WaveRibbon from "./WaveRibbon.astro";
 import Sparkle from "./Sparkle.astro";
 import DevisBadge from "./DevisBadge.astro";
 import { services } from "../data/site";
-import { arrow } from "../lib/buttons";
+import { arrow, glossy, glossyLime, sticker } from "../lib/buttons";
+import soapPhoto from "../assets/vitre-savon-texte.jpg";
 import { sectionX, streak, gradientText } from "../lib/layout";
 
 // All the photos in src/assets/services/, loaded at once.
@@ -93,6 +94,36 @@ const photoFor = (slug: string) =>
         );
       })
     }
+
+    <!-- Last tile: the "Besoin d'un vrai coup de propre ?" soapy-window
+         photo (on computers it's a separate card, see CtaBand.astro).
+         The whole tile links to /devis; the lime sticker sits on the bit
+         of clean glass under "coup de propre" (same spot as in CtaBand).
+         The photo already shows the title: sr-only text for Google and
+         screen readers. -->
+    <li class="col-span-2">
+      <a
+        href="/devis"
+        class="relative block aspect-2624/1632 overflow-hidden rounded-2xl bg-primary shadow-[0_16px_32px_-16px_rgb(22_50_79/0.5)] transition active:scale-[0.97]"
+      >
+        <Image
+          src={soapPhoto}
+          alt=""
+          widths={[480, 800]}
+          sizes="100vw"
+          class="absolute inset-0 size-full object-cover"
+        />
+        <span class="sr-only">Besoin d’un vrai coup de propre&nbsp;? Demander un devis gratuit</span>
+        <span class="absolute top-[69%] left-[41%] flex h-[14%] w-[29%] items-center justify-center" aria-hidden="true">
+          <!-- shrink-0 + whitespace-nowrap: the box is narrow, without
+               them the browser squeezes the arrow away to fit the text -->
+          <span class:list={[glossy, glossyLime, sticker, "flex shrink-0 gap-1.5 px-3 py-1.5 text-xs whitespace-nowrap"]}>
+            Devis gratuit
+            <Icon name="tabler:arrow-right" class:list={[arrow, "shrink-0"]} />
+          </span>
+        </span>
+      </a>
+    </li>
   </ul>
 
   <!-- FROM md UP (hidden md:flex): one row per service, image and text

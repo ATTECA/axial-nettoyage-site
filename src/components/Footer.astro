@@ -78,7 +78,87 @@ const contacts = [
     opacity={[0.22, 0.6]}
     position="inset-0 size-full"
   />
-  <div class="px-5 pt-16 pb-8 md:px-8 lg:px-20">
+  <!--
+    PHONES (md:hidden): a short footer (about 620 px instead of 1,500).
+    - logo + the 3 contacts, one line each
+    - no hours/zone card: the zone section just above already shows them
+    - the 7 services fold into "Nos services" (<details>: opens on tap,
+      no script needed; the links stay in the page for Google)
+    - Navigation and Légal side by side
+  -->
+  <div class="px-5 pt-12 pb-8 md:hidden">
+    <a href="/" aria-label="Axial Nettoyage, accueil" class="inline-block">
+      <Logo class="h-11 w-auto brightness-0 invert" />
+    </a>
+
+    <ul class="mt-7 flex flex-col gap-4">
+      {
+        contacts.map((item) => (
+          <li class="flex items-center gap-3">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/10">
+              <Icon name={item.icon} class="size-4 text-accent" />
+            </span>
+            <!-- sr-only label: screen readers still hear "Téléphone", etc. -->
+            <a
+              href={item.href}
+              class:list={[footerLink, "text-sm text-white/85"]}
+              target={item.href === mapsHref ? "_blank" : undefined}
+              rel={item.href === mapsHref ? "noopener" : undefined}
+            >
+              <span class="sr-only">{item.label} : </span>{item.value}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- group-open: = when the <details> is open (the chevron turns) -->
+    <details class="group mt-9 border-y border-white/15 py-4">
+      <summary class="flex cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
+        <span class="font-heading text-sm font-semibold tracking-wide uppercase">Nos services</span>
+        <Icon name="tabler:chevron-down" class="size-5 transition-transform group-open:rotate-180" />
+      </summary>
+      <ul class="mt-4 flex flex-col gap-3 text-sm">
+        {
+          columns[0].links.map((link) => (
+            <li>
+              <a href={link.href} class={footerLink}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </details>
+
+    <nav class="mt-7 grid grid-cols-2 gap-6 text-sm" aria-label="Liens du pied de page">
+      {
+        columns.slice(1).map((column) => (
+          <div>
+            <!-- "Informations légales" is too long for half a phone: "Légal" -->
+            <p class="font-heading text-sm font-semibold tracking-wide uppercase">
+              {column.title === "Informations légales" ? "Légal" : column.title}
+            </p>
+            <span class:list={[streak, "mt-2 w-12"]} />
+            <ul class="mt-4 flex flex-col gap-2.5">
+              {column.links.map((link) => (
+                <li>
+                  <a href={link.href} class={footerLink}>
+                    {link.label === "Politique de confidentialité" ? "Confidentialité" : link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+
+    <div class="mt-10 border-t border-white/15 pt-5 text-xs text-white/60">
+      <p>© {year} {site.legalName}. Tous droits réservés.</p>
+    </div>
+  </div>
+
+  <!-- FROM md UP (hidden md:block): the full footer -->
+  <div class="hidden px-5 pt-16 pb-8 md:block md:px-8 lg:px-20">
     <!-- Top: logo + contact | hours + area -->
     <div class="grid gap-12 lg:grid-cols-2">
       <div>
