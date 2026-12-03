@@ -43,12 +43,12 @@ const glass =
 ---
 
 <!-- relative z-10 + negative margin: the bar overlaps the bottom of the hero.
-     Phones: no overlap, the pills sit fully below the photo, centred
-     between the photo and the services title (pt-20 above, and below:
-     no padding here + the services' own pt-20 = the same space).
+     Phones: no overlap, the pills sit fully below the photo, on the dark
+     blue of the hero that keeps going down and fades into the pale blue
+     (.fade-down, style at the bottom of this file).
      Tablet: a little overlap (sm:-mt-8). Computer: more (md:-mt-16, the
      hero text is centred there, so there's room) -->
-<section class:list={[sectionX, "relative z-10 pt-20 sm:-mt-8 sm:pt-0 sm:pb-20 md:-mt-16 md:pb-28"]}>
+<section class:list={[sectionX, "fade-down relative z-10 pt-20 pb-16 sm:-mt-8 sm:pt-0 sm:pb-20 md:-mt-16 md:pb-28"]}>
   <!-- sr-only title: invisible, but gives the section a name for Google
        and screen readers (the page goes h1 -> h2 -> h3) -->
   <h2 class="sr-only">Pourquoi choisir Axial Nettoyage</h2>
@@ -87,3 +87,28 @@ const glass =
     }
   </ul>
 </section>
+
+<style>
+  /* PHONES ONLY (below sm = 40rem): the hero's dark blue (ink) keeps going
+     behind the pills and fades into the pale blue (powder).
+     "Eased" fade: many steps, the colour changes slowly at the start and at
+     the end, faster in the middle, so there's no visible band. It ends
+     exactly on the pale blue, where the services section picks it up. */
+  @media (width < 40rem) {
+    .fade-down {
+      background: linear-gradient(
+        to bottom,
+        var(--color-ink) 0%,
+        color-mix(in oklab, var(--color-ink) 99%, var(--color-powder)) 12%,
+        color-mix(in oklab, var(--color-ink) 96%, var(--color-powder)) 24%,
+        color-mix(in oklab, var(--color-ink) 89%, var(--color-powder)) 36%,
+        color-mix(in oklab, var(--color-ink) 77%, var(--color-powder)) 48%,
+        color-mix(in oklab, var(--color-ink) 60%, var(--color-powder)) 60%,
+        color-mix(in oklab, var(--color-ink) 40%, var(--color-powder)) 72%,
+        color-mix(in oklab, var(--color-ink) 20%, var(--color-powder)) 84%,
+        color-mix(in oklab, var(--color-ink) 6%, var(--color-powder)) 94%,
+        var(--color-powder) 100%
+      );
+    }
+  }
+</style>

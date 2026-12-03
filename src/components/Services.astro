@@ -25,10 +25,13 @@ const photoFor = (slug: string) =>
   id="services" = target of the /#services links (header + mobile menu).
   scroll-mt-24 = when the browser jumps here, it stops 96px above the section,
   so the title isn't hidden under the sticky header.
+  Phones (max-sm:): the title sits close under the pills (pt-4), and the
+  section starts on the pale blue where the pills' fade ends, then fades
+  out (the shared pale-blue layer in index.astro is off on phones).
 -->
 <section
   id="services"
-  class:list={[sectionX, "relative isolate scroll-mt-24 py-20 md:py-28"]}
+  class:list={[sectionX, "relative isolate scroll-mt-24 pt-4 pb-20 sm:pt-20 md:py-28 max-sm:bg-[linear-gradient(to_bottom,var(--color-powder),color-mix(in_oklab,var(--color-powder)_50%,transparent)_28rem,transparent_56rem)]"]}
 >
   <!-- The ribbon snaking behind the rows, left -> right -> left like them -->
   <WaveRibbon />
