@@ -17,7 +17,13 @@ import Sparkle from "./Sparkle.astro";
   starts right at the bottom of the screen. min-h-[40rem] = safety net for very
   short screens (phone in landscape), so the text never overflows.
 -->
-<section class="relative isolate -mt-18 flex h-svh min-h-[40rem] items-end overflow-hidden md:items-center">
+<!--
+  PHONES: the photo only fills the top of the screen (h-[58%]), framed on the
+  agent, and fades into the dark blue (bg-ink) where the text sits, so the
+  text never covers him. FROM md UP: the photo fills the whole hero, the
+  agent on the right, the text on the left.
+-->
+<section class="relative isolate -mt-18 flex h-svh min-h-[40rem] items-end overflow-hidden bg-ink md:items-center">
   <!--
     <Image> = Astro optimises the photo at build time: converts it to WebP and
     creates several sizes (widths) so a phone doesn't download the 1600px version.
@@ -30,21 +36,24 @@ import Sparkle from "./Sparkle.astro";
     sizes="100vw"
     loading="eager"
     fetchpriority="high"
-    class="absolute inset-0 -z-20 size-full object-cover object-[70%_center]"
+    class="absolute inset-x-0 top-0 -z-20 h-[58%] w-full object-cover object-[74%_20%] md:inset-0 md:h-full md:object-[70%_center]"
   />
 
   <!-- Dark overlay so the white text stays readable:
-       on mobile it darkens from the bottom (where the text is),
-       on desktop from the left (where the text is) -->
+       on phones the photo fades into the dark blue (from 25% to 58% of the
+       height, where the photo stops), on desktop it darkens from the left
+       (where the text is) -->
   <div
-    class="absolute inset-0 -z-10 bg-linear-to-t from-ink/90 via-ink/55 to-ink/10 md:bg-linear-to-r md:from-ink/85 md:via-ink/45 md:to-transparent"
+    class="absolute inset-0 -z-10 bg-linear-to-b from-transparent from-25% to-ink to-58% md:bg-linear-to-r md:from-ink/85 md:from-0% md:via-ink/45 md:to-transparent md:to-100%"
     aria-hidden="true"
   >
   </div>
 
-  <div class="w-full px-6 pt-40 pb-14 md:px-14 md:pt-48 md:pb-28 lg:px-32 3xl:px-[11vw]">
+  <div class="w-full px-6 pt-40 pb-10 sm:pb-14 md:px-14 md:pt-48 md:pb-28 lg:px-32 3xl:px-[11vw]">
     <div class="max-w-3xl text-white">
-      <h1 class="text-4xl leading-[1.1] font-semibold text-balance sm:text-5xl lg:text-6xl">
+      <!-- Phones: a bit smaller (2rem) and text-pretty = lines filled to the
+           full width. From sm up: text-balance = lines of even length -->
+      <h1 class="text-[2rem] leading-[1.1] font-semibold text-pretty sm:text-5xl sm:text-balance lg:text-6xl">
         <!-- "AXIAL" = the logo drawing (squeegee + sparkles), sized in em
              so it follows the text size on every screen.
              The letters are currentColor (= white here), the squeegee stays lime.
@@ -59,24 +68,26 @@ import Sparkle from "./Sparkle.astro";
       </h1>
 
       <!-- One line from md up (whitespace-nowrap, no max width).
-           On phones it wraps; text-balance keeps the lines even there, and
+           On phones it wraps, filling the full width (text-pretty), and
            &nbsp; keeps "depuis 15 ans" together -->
-      <p class="mt-6 max-w-xl text-lg text-balance text-white/85 md:max-w-none md:whitespace-nowrap">
+      <p class="mt-4 max-w-xl text-base text-pretty text-white/85 sm:mt-6 sm:text-lg sm:text-balance md:max-w-none md:whitespace-nowrap">
         Nettoyage sur mesure de bureaux, immeubles et chantiers, depuis&nbsp;15&nbsp;ans.
       </p>
 
-      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+      <!-- Phones: the 2 buttons side by side, half the width each (grid),
+           the sparkle hidden so the arrow still fits -->
+      <div class="mt-6 grid grid-cols-2 gap-3 sm:mt-9 sm:flex">
         <a
           href="/devis"
-          class:list={[glossy, glossyLime, "flex justify-center px-7 py-3.5"]}
+          class:list={[glossy, glossyLime, "flex justify-center px-4 py-3.5 sm:px-7"]}
         >
-          <Sparkle color="#16324f" class="size-5" />
+          <Sparkle color="#16324f" class="size-5 max-sm:hidden" />
           Devis gratuit
           <Icon name="tabler:arrow-right" class={arrow} />
         </a>
         <a
           href={phoneHref}
-          class:list={[glossy, glossyGlass, "flex justify-center px-7 py-3.5"]}
+          class:list={[glossy, glossyGlass, "flex justify-center px-4 py-3.5 sm:px-7"]}
         >
           <Icon name="tabler:phone" class="size-4" />
           Appeler
