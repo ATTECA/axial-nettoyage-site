@@ -32,7 +32,9 @@ const text = fr(rawText);
 <!-- Same space above and below the card. Above, the previous section's
      bottom padding adds up with this pt (80+40 / 112+56), so pb matches
      that total and the card sits exactly in the middle -->
-<section class:list={[sectionX, "pt-10 pb-30 md:pt-14 md:pb-42", photo && "relative isolate"]}>
+<!-- Photo card: hidden below md (max-md:hidden). On phones it's the last
+     tile of the services grid instead (see Services.astro) -->
+<section class:list={[sectionX, "pt-10 pb-30 md:pt-14 md:pb-42", photo && "relative isolate max-md:hidden"]}>
   <!-- Photo card only: a sky-blue swell behind it (different shape and
        colour from the "Matériel" wave, so the two don't look copied) -->
   {/* -translate-y-24: moved up 6rem, so the crest shows above the card
