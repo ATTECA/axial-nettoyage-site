@@ -52,9 +52,10 @@ const audiences = [
   <!-- Title only: the cards below say who we work for.
        One line from md up (whitespace-nowrap), with a dark-blue shadow so
        the letters stand out from the white mist.
-       &nbsp; = non-breaking space, the "?" never starts a line on its own -->
+       &nbsp; = non-breaking space, the "?" never starts a line on its own
+       &#8209; = non-breaking hyphen: "intervenons-nous" never splits on a phone -->
   <div class="text-center text-white">
-    <h2 class="relative inline-block text-4xl leading-tight font-semibold [filter:drop-shadow(0_2px_4px_rgb(10_30_60/0.55))_drop-shadow(0_4px_24px_rgb(10_30_60/0.5))] md:text-6xl md:whitespace-nowrap">
+    <h2 class="relative inline-block text-[2rem] leading-tight font-semibold [filter:drop-shadow(0_2px_4px_rgb(10_30_60/0.55))_drop-shadow(0_4px_24px_rgb(10_30_60/0.5))] md:text-6xl md:whitespace-nowrap">
       <!-- The logo's 3 sparkles, top LEFT of the title: on the right the
            white mist would swallow them. They twinkle one after the other -->
       <span class="absolute -top-8 -left-14 block size-14" aria-hidden="true">
@@ -62,7 +63,7 @@ const audiences = [
         <svg viewBox="-20 -20 40 40" class="twinkle absolute top-8 left-8 size-5 [animation-delay:0.6s]"><path d={star} fill="white" /></svg>
         <svg viewBox="-20 -20 40 40" class="twinkle absolute top-1 left-10 size-4 [animation-delay:1.2s]"><path d={star} fill={icy} /></svg>
       </span>
-      Pour qui intervenons-nous&nbsp;?
+      Pour qui intervenons&#8209;nous&nbsp;?
     </h2>
   </div>
 
