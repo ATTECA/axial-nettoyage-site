@@ -49,8 +49,52 @@ const photoFor = (slug: string) =>
     </p>
   </div>
 
-  <!-- One row per service, image and text alternating left / right -->
-  <ul class="mt-16 flex flex-col gap-20 md:mt-24 md:gap-28">
+  <!--
+    PHONE AND SMALL TABLET (md:hidden): a 2-column grid of photo tiles, the
+    title on the photo, darkened at the bottom so it stays readable.
+    The blue arrow circle (same as the "En savoir plus" buttons) shows that
+    each tile can be tapped. 7 services = 3 rows of 2, then the last one
+    across the full width (col-span-2, wider photo).
+  -->
+  <ul class="mt-10 grid grid-cols-2 gap-3 md:hidden">
+    {
+      services.map((service, index) => {
+        const last = index === services.length - 1;
+        return (
+          <li class:list={[last && "col-span-2"]}>
+            <a
+              href={`/services/${service.slug}`}
+              class:list={[
+                "relative isolate block overflow-hidden rounded-2xl bg-powder shadow-[0_16px_32px_-16px_rgb(22_50_79/0.5)] transition active:scale-[0.97]",
+                last ? "aspect-2/1" : "aspect-square",
+              ]}
+            >
+              {photoFor(service.slug) && (
+                <Image
+                  src={photoFor(service.slug)!}
+                  alt=""
+                  widths={[400, 800]}
+                  sizes={last ? "100vw" : "50vw"}
+                  class="absolute inset-0 -z-10 size-full object-cover"
+                />
+              )}
+              <span class="absolute inset-0 -z-10 bg-linear-to-t from-ink/90 via-ink/30 to-transparent" />
+              <span class="absolute top-2.5 right-2.5 flex size-8 items-center justify-center rounded-full bg-linear-to-br from-secondary to-primary text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.4),0_6px_14px_-6px_rgb(22_50_79/0.6)]">
+                <Icon name="tabler:arrow-right" class="size-4" />
+              </span>
+              <h3 class="absolute inset-x-0 bottom-0 p-3 text-sm leading-snug font-semibold text-balance text-white">
+                {service.title}
+              </h3>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+
+  <!-- FROM md UP (hidden md:flex): one row per service, image and text
+       alternating left / right -->
+  <ul class="mt-24 hidden flex-col gap-28 md:flex">
     {
       services.map((service, index) => (
         <li class="grid items-center gap-8 md:grid-cols-2 md:gap-14 lg:gap-20">
@@ -75,7 +119,7 @@ const photoFor = (slug: string) =>
             )}
             {/* Scalloped "Devis gratuit" sticker on the FIRST photo only,
                 so it stays special */}
-            {index === 0 && <DevisBadge class="absolute -right-2 -bottom-8 md:-right-8" />}
+            {index === 0 && <DevisBadge class="absolute -right-8 -bottom-8" />}
           </div>
 
           <div>
