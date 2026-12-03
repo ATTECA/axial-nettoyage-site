@@ -18,7 +18,10 @@ const glass =
   "border border-white/70 bg-white/75 shadow-[inset_0_1px_0_white,0_24px_50px_-20px_rgb(22_50_79/0.45)] backdrop-blur-xl";
 ---
 
-<section class:list={[sectionX, "py-20 md:py-28"]}>
+<!-- Hidden on phones (max-sm:hidden): there, everything here is already said
+     elsewhere (15 ans + interlocuteur in the pills, the clients in "Pour
+     qui"), and "Équipe assurée" moved to the pills (Strengths.astro) -->
+<section class:list={[sectionX, "py-20 max-sm:hidden md:py-28"]}>
   <div class="grid items-center gap-16 md:grid-cols-2 lg:gap-24">
     <!-- Photo + floating cards. alt="" = decorative stock photo.
          max-h = screen height minus 12rem (header + the cards sticking out):
