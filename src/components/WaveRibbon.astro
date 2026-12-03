@@ -11,6 +11,8 @@
 // "Pourquoi choisir Axial" glass bar (the svg goes up past the top of the
 // section) and leaves the screen on the left at the end.
 // Pass other edges / colours / position to reuse it elsewhere (footer…).
+// Computer only (hidden md:block): on a phone the lines run behind the
+// text and make it harder to read.
 
 type Point = [number, number];
 type Rgb = [number, number, number];
@@ -128,7 +130,7 @@ for (let i = 0; i < lines; i++) {
 ---
 
 <svg
-  class:list={["pointer-events-none absolute -z-10", position, className]}
+  class:list={["pointer-events-none absolute -z-10 hidden md:block", position, className]}
   viewBox={`0 0 ${W} ${H}`}
   preserveAspectRatio="none"
   aria-hidden="true"
