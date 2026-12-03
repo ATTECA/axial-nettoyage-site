@@ -2,8 +2,10 @@
 // "Pour qui": the 4 kinds of clients, on a photo of a spray bottle
 // whose mist sprays onto the title.
 import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
 import FeatureCard from "./FeatureCard.astro";
-import { sectionX } from "../lib/layout";
+import Sparkle from "./Sparkle.astro";
+import { sectionX, gradientText } from "../lib/layout";
 import spray from "../assets/spray.jpg";
 
 // Sparkle colours: icy white, like frost glinting on the glass
@@ -37,7 +39,65 @@ const audiences = [
 ];
 ---
 
-<section class:list={[sectionX, "relative isolate overflow-hidden py-24 md:py-32"]}>
+<!--
+  PHONE AND SMALL TABLET (md:hidden): no photo, the section simply continues
+  the light background of the services above (no hard cut). Title styled
+  like the other section titles, and the 4 kinds of clients as rows in one
+  white glass block: icon on the left, title + short text on the right.
+-->
+<section class:list={[sectionX, "relative pt-28 pb-20 md:hidden"]}>
+  <!-- Hand-drawn swirly arrow (same blue as "Appelez !" on /contact): starts
+       on the left under the soapy-window tile, goes up and over, makes one
+       loose loop, swings out to the right, then comes back left to point at
+       "Pour qui" (the empty space right of it). pt-28 + the svg pulled up a little (-top-8) = room for it.
+       The arrowhead is a <marker>: orient="auto" turns it to follow the
+       end of the curve. Drawn in a 327-wide box = the text column. -->
+  <svg
+    viewBox="0 0 327 180"
+    class="pointer-events-none absolute -top-8 left-6 h-[180px] w-[327px] overflow-visible"
+    aria-hidden="true"
+  >
+    <defs>
+      <marker id="audience-arrow-head" viewBox="0 0 12 12" refX="8" refY="6" markerWidth="7" markerHeight="7" orient="auto" markerUnits="strokeWidth">
+        <path d="M0 0 L12 6 L0 12 L3.5 6 Z" fill="#317bb9" />
+      </marker>
+    </defs>
+    <path
+      d="M72 106 C 86 58, 168 44, 210 78 C 240 102, 222 132, 196 120 C 168 106, 186 68, 230 74 C 284 82, 304 132, 282 156 C 264 174, 230 172, 194 166"
+      fill="none"
+      stroke="#317bb9"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      marker-end="url(#audience-arrow-head)"
+    />
+  </svg>
+  <!-- whitespace-nowrap: "intervenons-nous ?" stays together, so the "?"
+       never ends up alone on a line -->
+  <h2 class="text-[2rem] leading-tight font-semibold">
+    Pour qui<Sparkle class="ml-1 size-7 -translate-y-3" />{" "}
+    <span class="whitespace-nowrap"><span class={gradientText}>intervenons&#8209;nous</span>&nbsp;?</span>
+  </h2>
+
+  <ul class="mt-10 divide-y divide-ink/10 rounded-3xl border border-white/60 bg-linear-to-br from-white/85 via-white/70 to-white/60 px-5 py-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_24px_60px_-24px_rgb(22_50_79/0.5)] backdrop-blur-2xl">
+    {
+      audiences.map((item) => (
+        <li class="flex gap-4 py-4">
+          <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-secondary to-primary text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_8px_18px_-8px_rgb(49_123_185/0.7)]">
+            <Icon name={item.icon} class="size-5" />
+          </span>
+          <div>
+            <h3 class="font-semibold">{item.title}</h3>
+            <p class="mt-1 text-sm text-pretty text-ink/70">{item.text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<!-- FROM md UP (hidden md:block): the spray photo version -->
+<section class:list={[sectionX, "relative isolate hidden overflow-hidden py-24 md:block md:py-32"]}>
   <!-- The photo covers the section. object-[85%_top]: anchored to the right
        so the spray stays visible when the screen is narrower than the photo.
        alt="" = decorative -->
