@@ -45,39 +45,52 @@ const beads = [
 ---
 
 <BaseLayout title={`${service.title} | Axial Nettoyage`} description={page.seo}>
-  <!-- 1. Hero: text + photo -->
-  <section class:list={[sectionX, "pt-16 pb-28 md:pt-24 md:pb-40"]}>
-    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-      <div>
-        <p class={eyebrow}>{page.eyebrow}</p>
-        <h1 class="mt-3 text-4xl leading-tight font-semibold text-balance md:text-5xl">
+  <!-- 1. Hero: text + photo.
+       PHONES (below md): the photo comes FIRST (max-md:order-1) as a wide
+       banner, with the small label as a white sticker on its corner, then
+       a smaller title, the text and the 2 buttons side by side (short
+       labels). The whole hero fits on one phone screen. -->
+  <section class:list={[sectionX, "pt-6 pb-20 md:pt-24 md:pb-40"]}>
+    <div class="grid items-center gap-7 md:gap-12 lg:grid-cols-2 lg:gap-16">
+      <div class="max-md:order-2">
+        <p class:list={[eyebrow, "max-md:hidden"]}>{page.eyebrow}</p>
+        <h1 class="text-[1.75rem] leading-[1.15] font-semibold text-pretty md:mt-3 md:text-5xl md:leading-tight md:text-balance">
           {page.title}<span class={gradientText}>{page.highlight}</span>{page.titleEnd}
         </h1>
-        <TitleStreak class="mt-5" />
-        <p class="mt-6 text-lg text-pretty text-ink/70">{fr(page.intro)}</p>
-        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-          <a href="/devis" class:list={[glossy, glossyBlue, "flex justify-center px-7 py-3.5"]}>
-            Demander un devis
+        <TitleStreak class="mt-5 max-md:hidden" />
+        <p class="mt-3 text-sm text-pretty text-ink/70 md:mt-6 md:text-lg">{fr(page.intro)}</p>
+        <div class="mt-6 grid grid-cols-2 gap-3 md:mt-9 md:flex md:flex-row">
+          <a href="/devis" class:list={[glossy, glossyBlue, "flex justify-center px-3 py-3 text-sm md:px-7 md:py-3.5 md:text-base"]}>
+            <span class="md:hidden">Devis gratuit</span>
+            <span class="max-md:hidden">Demander un devis</span>
             <Icon name="tabler:arrow-right" class={arrow} />
           </a>
-          <a href={phoneHref} class:list={[glossy, glossyWhite, "flex justify-center px-7 py-3.5"]}>
-            <Icon name="tabler:phone" class="size-4" />{site.phone}
+          <a href={phoneHref} class:list={[glossy, glossyWhite, "flex justify-center px-3 py-3 text-sm md:px-7 md:py-3.5 md:text-base"]}>
+            <Icon name="tabler:phone" class="size-4" />
+            <span class="md:hidden">Appeler</span>
+            <span class="max-md:hidden">{site.phone}</span>
           </a>
         </div>
       </div>
       <!-- alt="" = decorative: the title says what it is -->
-      {photo ? (
-        <Image
-          src={photo}
-          alt=""
-          widths={[600, 900, 1200]}
-          sizes="(min-width: 1024px) 45vw, 100vw"
-          loading="eager"
-          class="aspect-4/3 w-full rounded-4xl object-cover shadow-[0_24px_60px_-24px_rgb(22_50_79/0.45)]"
-        />
-      ) : (
-        <PhotoPlaceholder icon={service.icon} class="aspect-4/3" />
-      )}
+      <div class="relative max-md:order-1">
+        {photo ? (
+          <Image
+            src={photo}
+            alt=""
+            widths={[600, 900, 1200]}
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            loading="eager"
+            class="aspect-16/10 w-full rounded-3xl object-cover shadow-[0_24px_60px_-24px_rgb(22_50_79/0.45)] md:aspect-4/3 md:rounded-4xl"
+          />
+        ) : (
+          <PhotoPlaceholder icon={service.icon} class="aspect-16/10 md:aspect-4/3" />
+        )}
+        <!-- Phones: the label as a white sticker on the photo's bottom left -->
+        <p class="absolute -bottom-3 left-4 -rotate-2 rounded-full bg-white px-3.5 py-1.5 font-heading text-xs font-semibold tracking-wider text-primary uppercase ring-4 ring-white/70 shadow-[0_12px_22px_-10px_rgb(22_50_79/0.5)] backface-hidden md:hidden">
+          {page.eyebrow}
+        </p>
+      </div>
     </div>
   </section>
 
