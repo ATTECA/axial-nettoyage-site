@@ -35,6 +35,25 @@ const label = "block font-heading text-sm font-semibold";
 const input =
   "mt-2 block w-full rounded-2xl border border-white bg-white/80 px-4 py-3 text-ink shadow-[inset_0_1px_2px_rgb(22_50_79/0.08)] placeholder:text-ink/40 focus:border-primary focus:ring-4 focus:ring-primary/15 focus:outline-none";
 const check = "size-4 shrink-0 rounded border-ink/30 text-primary accent-primary";
+
+// PHONES (below md): the checkboxes become pills you tap. The real
+// checkbox is still there but invisible (max-md:sr-only); the pill turns
+// blue when it's ticked (has-checked:). From md up: normal checkboxes.
+const choice =
+  "flex items-center gap-3 text-ink/80 max-md:cursor-pointer max-md:gap-1.5 max-md:rounded-full max-md:border max-md:border-white max-md:bg-white/80 max-md:px-3.5 max-md:py-2 max-md:text-sm max-md:font-medium max-md:shadow-[0_6px_14px_-10px_rgb(22_50_79/0.5)] max-md:transition max-md:select-none max-md:has-checked:border-primary max-md:has-checked:bg-linear-to-b max-md:has-checked:from-secondary max-md:has-checked:to-primary max-md:has-checked:text-white max-md:has-focus-visible:ring-4 max-md:has-focus-visible:ring-primary/20";
+const choiceInput = `${check} max-md:sr-only`;
+
+// Short service names for the phone pills (the full title is still the
+// value that's sent)
+const short: Record<string, string> = {
+  bureaux: "Bureaux",
+  "parties-communes": "Parties communes",
+  "batiments-industriels": "Bâtiments industriels",
+  "fin-de-chantier": "Fin de chantier",
+  vitres: "Vitres",
+  "conteneurs-dechets": "Conteneurs à déchets",
+  "remise-en-etat": "Remise en état",
+};
 const tile =
   "flex size-12 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-secondary to-primary text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_8px_18px_-8px_rgb(49_123_185/0.7)]";
 ---
@@ -190,11 +209,12 @@ const tile =
              checkboxes isn't native: the script checks at least one is ticked -->
         <fieldset data-required-group>
           <legend class={label}>Prestation(s) souhaitée(s) *</legend>
-          <div class="mt-3 grid gap-2 sm:grid-cols-2">
+          <div class="mt-3 flex flex-wrap gap-2 md:grid md:grid-cols-2">
             {services.map((s) => (
-              <label class="flex items-center gap-3 rounded-xl px-1 py-1 text-ink/80">
-                <input type="checkbox" name="Prestations" value={s.title} class={check} />
-                {s.title}
+              <label class:list={[choice, "md:rounded-xl md:px-1 md:py-1"]}>
+                <input type="checkbox" name="Prestations" value={s.title} class={choiceInput} />
+                <span class="md:hidden">{short[s.slug] ?? s.title}</span>
+                <span class="max-md:hidden">{s.title}</span>
               </label>
             ))}
           </div>
@@ -224,10 +244,10 @@ const tile =
 
         <fieldset>
           <legend class={label}>Créneaux préférés</legend>
-          <div class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+          <div class="mt-3 flex flex-wrap gap-2 md:gap-x-6 md:gap-y-2">
             {slots.map((s) => (
-              <label class="flex items-center gap-3 text-ink/80">
-                <input type="checkbox" name="Créneaux" value={s} class={check} />
+              <label class={choice}>
+                <input type="checkbox" name="Créneaux" value={s} class={choiceInput} />
                 {s}
               </label>
             ))}
