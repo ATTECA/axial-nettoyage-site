@@ -4,7 +4,10 @@
 //   that slowly swirls, two light reflections, gentle float
 // - The icon is a glossy bead sitting on the rim, a different colour and
 //   position on each bubble
-// - Honeycomb on large screens (middle column lower), stacked on phones
+// - Honeycomb on large screens (middle column lower), 2 columns on tablets
+// - Phones (below sm): smaller bubbles (196 px) in a zigzag, one left, one
+//   right, each one tucked a little under the previous (-mt-10), like a
+//   stream of bubbles rising. About 970 px instead of 1,600.
 // Hover: the bubble stops floating and grows a little, to read it easily.
 import { Icon } from "astro-icon/components";
 import { fr } from "../lib/layout";
@@ -31,7 +34,7 @@ const beads = [
 const columnShift = ["", "lg:translate-y-24", ""];
 ---
 
-<ul class="mx-auto mt-16 grid max-w-5xl place-items-center gap-x-6 gap-y-10 lg:grid-cols-3 lg:pb-24 sm:grid-cols-2">
+<ul class="mx-auto mt-8 grid max-w-5xl gap-x-6 sm:mt-16 sm:grid-cols-2 sm:place-items-center sm:gap-y-10 lg:grid-cols-3 lg:pb-24">
   {
     items.map((item, i) => {
       const angle = (angles[i % angles.length] * Math.PI) / 180;
@@ -40,9 +43,9 @@ const columnShift = ["", "lg:translate-y-24", ""];
       const y = 50 + 50 * Math.sin(angle);
       const size = sizes[i % sizes.length];
       return (
-        <li class:list={[columnShift[i % 3]]}>
+        <li class:list={[columnShift[i % 3], i % 2 ? "max-sm:justify-self-end" : "max-sm:justify-self-start", i > 0 && "max-sm:-mt-10"]}>
           <div
-            class="bubble relative flex flex-col items-center justify-center rounded-full px-[15%] text-center"
+            class="bubble relative flex flex-col items-center justify-center rounded-full px-[14%] text-center max-sm:size-[196px]! sm:px-[15%]"
             style={`width:${size}px;height:${size}px;animation-duration:${7 + (i % 3) * 1.6}s;animation-delay:-${i * 1.7}s`}
           >
             <span class="bubble-film" aria-hidden="true" />
@@ -50,14 +53,14 @@ const columnShift = ["", "lg:translate-y-24", ""];
             <span class="bubble-shine absolute right-[19%] bottom-[14%] h-[6%] w-[12%] rotate-[-30deg] opacity-70" aria-hidden="true" />
 
             <span
-              class:list={["bead absolute flex size-14 -translate-1/2 items-center justify-center rounded-full bg-linear-to-br", beads[i % beads.length]]}
+              class:list={["bead absolute flex size-10 -translate-1/2 sm:size-14 items-center justify-center rounded-full bg-linear-to-br", beads[i % beads.length]]}
               style={`left:${x.toFixed(1)}%;top:${y.toFixed(1)}%`}
             >
-              <Icon name={item.icon} class="relative size-6" />
+              <Icon name={item.icon} class="relative size-5 sm:size-6" />
             </span>
 
-            <h3 class="relative font-heading text-lg leading-snug font-semibold text-balance">{item.title}</h3>
-            <p class="relative mt-1.5 text-sm leading-snug text-pretty text-ink/70">{fr(item.text)}</p>
+            <h3 class="relative font-heading text-[15px] leading-snug font-semibold text-balance sm:text-lg">{item.title}</h3>
+            <p class="relative mt-1 text-xs leading-snug text-pretty text-ink/70 sm:mt-1.5 sm:text-sm">{fr(item.text)}</p>
           </div>
         </li>
       );
