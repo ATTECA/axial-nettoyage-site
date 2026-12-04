@@ -27,7 +27,10 @@ const { title, intro, items, spacing = "pb-20 md:pb-28" } = Astro.props;
       {
         items.map((item, i) => (
           <details class="group py-5" open={i === 0}>
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-lg font-semibold">
+            <!-- [&::-webkit-details-marker]:hidden: Safari adds its own
+                 little triangle (list-none isn't enough there), which made
+                 two arrows next to our chevron -->
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-lg font-semibold [&::-webkit-details-marker]:hidden">
               {fr(item.q)}
               <Icon name="tabler:chevron-down" class="size-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
             </summary>

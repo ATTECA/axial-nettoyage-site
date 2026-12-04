@@ -96,7 +96,7 @@ const beads = [
   </section>
 
   <!-- 2. What's included -->
-  <section class:list={[sectionX, "pb-28 md:pb-40"]}>
+  <section class:list={[sectionX, "pb-16 md:pb-40"]}>
     <!-- Phones (md:hidden): smaller, with the lime marker stroke behind
          "la prestation" (tilted a little) and a sparkle, like "vos locaux"
          at the end of the home page -->
@@ -120,10 +120,40 @@ const beads = [
        reading), the points on glass cards with a glossy bead icon
        overlapping their top edge, like the soap bubbles above.
        overflow-clip: crops the photo without breaking anything sticky -->
-  <section class:list={[sectionX, "relative isolate mb-28 overflow-clip py-20 md:mb-40 md:py-28"]}>
-    <Image src={wetGlass} alt="" widths={[960, 1600, 2400]} sizes="100vw" class="absolute inset-0 -z-10 size-full object-cover" />
-    <div class="absolute inset-x-0 top-0 -z-10 h-2/3 bg-linear-to-b from-ink/55 via-ink/25 to-transparent" aria-hidden="true"></div>
+  <section class:list={[sectionX, "relative isolate mb-20 overflow-clip py-12 md:mb-40 md:py-28"]}>
+    <!-- sizes: on a phone the band is narrow and tall, so the photo is
+         stretched to about 3 screen widths: "300vw" loads a big enough
+         version (otherwise it's blurry) -->
+    <Image src={wetGlass} alt="" widths={[960, 1600, 2400]} sizes="(max-width: 767px) 300vw, 100vw" class="absolute inset-0 -z-10 size-full object-cover" />
+    <div class="absolute inset-x-0 top-0 -z-10 h-2/3 bg-linear-to-b from-ink/55 via-ink/25 to-transparent max-md:hidden" aria-hidden="true"></div>
 
+    <!-- PHONES (md:hidden): everything in ONE glass card, like "Comment ça
+         se passe" on the home page: title ("avec vous" in the gradient +
+         sparkle), the sentence, then the 3 points with their round icon -->
+    <div class="relative isolate rounded-3xl border border-white/50 bg-linear-to-br from-white/70 via-white/55 to-white/45 p-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_24px_60px_-24px_rgb(22_50_79/0.5)] backdrop-blur-2xl backdrop-saturate-150 md:hidden">
+      <h2 class="text-[1.75rem] leading-tight font-semibold">
+        Ce qui se règle <span class="whitespace-nowrap"><span class={gradientText}>avec vous</span><Sparkle class="ml-1 size-6 -translate-y-3" /></span>
+      </h2>
+      <p class="mt-2 text-sm text-pretty text-ink/75">
+        {fr(page.settingsIntro ?? "Chaque contrat est construit selon vos locaux et votre activité.")}
+      </p>
+      <ul class="mt-6 flex flex-col gap-5">
+        {page.settings.map((item, i) => (
+          <li class="flex gap-4">
+            <span class:list={["bead relative flex size-10 shrink-0 items-center justify-center rounded-full bg-linear-to-br", beads[i % beads.length]]}>
+              <Icon name={item.icon} class="relative size-5" />
+            </span>
+            <div class="pt-0.5">
+              <h3 class="leading-snug font-semibold">{item.title}</h3>
+              <p class="mt-0.5 text-sm text-pretty text-ink/75">{fr(item.text)}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- FROM md UP: title on the photo + 3 glass cards (unchanged) -->
+    <div class="hidden md:block">
     <h2 class="max-w-2xl text-3xl leading-tight font-semibold text-balance text-white drop-shadow-[0_2px_12px_rgb(10_30_60/0.5)] md:text-5xl">
       Ce qui se règle avec vous
     </h2>
@@ -142,6 +172,7 @@ const beads = [
         </li>
       ))}
     </ul>
+    </div>
   </section>
 
   <!-- 4. FAQ -->
