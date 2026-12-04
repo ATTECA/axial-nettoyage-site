@@ -2,8 +2,11 @@
 // FAQ section: title + intro on the left, questions on the right.
 // <details> = opens and closes without JavaScript. The first one is open.
 // Used by /devis, /contact and the service pages.
+// Phones (below md): smaller title and text, and all the questions in ONE
+// frosted white block with separators (like "Pour qui" on the home page).
 import { Icon } from "astro-icon/components";
-import { sectionX, fr } from "../lib/layout";
+import Sparkle from "./Sparkle.astro";
+import { sectionX, gradientText, fr } from "../lib/layout";
 
 interface Props {
   title: string;
@@ -11,27 +14,40 @@ interface Props {
   items: { q: string; a: string }[];
   // Bottom spacing (default: the one used on /devis and /contact)
   spacing?: string;
+  // Phones only: a shorter title (e.g. "FAQ"), in the gradient + sparkle
+  mobileTitle?: string;
 }
 
-const { title, intro, items, spacing = "pb-20 md:pb-28" } = Astro.props;
-
+const { title, intro, items, spacing = "pb-20 md:pb-28", mobileTitle } = Astro.props;
 ---
 
 <section class:list={[sectionX, spacing]}>
-  <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
-    <div>
-      <h2 class="text-3xl leading-tight font-semibold text-balance md:text-4xl">{title}</h2>
-      <p class="mt-4 text-lg text-ink/70">{fr(intro)}</p>
+  <div class="grid gap-9 md:gap-10 lg:grid-cols-2 lg:gap-16">
+    <!-- Phones: title + intro centred above the block -->
+    <div class="max-md:text-center">
+      {mobileTitle && (
+        <h2 class="text-[1.75rem] leading-tight font-semibold md:hidden">
+          <span class={gradientText}>{mobileTitle}</span><Sparkle class="ml-1 size-6 -translate-y-3" />
+        </h2>
+      )}
+      <h2 class:list={["text-[1.75rem] leading-tight font-semibold text-balance md:text-4xl", mobileTitle && "max-md:hidden"]}>{title}</h2>
+      <p class="mt-2 text-sm text-pretty text-ink/70 md:mt-4 md:text-lg">{fr(intro)}</p>
     </div>
-    <div class="divide-y divide-ink/10 border-y border-ink/10">
+    <!-- Phones: frosted white block (the max-md: classes). From md up: just
+         a line above and below the list (md:border-y). backdrop-blur-2xl
+         is always on but only shows where the block has a background -->
+    <div class="divide-y divide-ink/10 backdrop-blur-2xl max-md:rounded-3xl max-md:border max-md:border-white/60 max-md:bg-linear-to-br max-md:from-white/85 max-md:via-white/70 max-md:to-white/60 max-md:px-5 max-md:shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_24px_60px_-24px_rgb(22_50_79/0.5)] md:border-y md:border-ink/10">
       {
         items.map((item, i) => (
-          <details class="group py-5" open={i === 0}>
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-lg font-semibold">
+          <details class="group py-4 md:py-5" open={i === 0}>
+            <!-- [&::-webkit-details-marker]:hidden: Safari adds its own
+                 little triangle (list-none isn't enough there), which made
+                 two arrows next to our chevron -->
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 font-heading text-[15px] leading-snug font-semibold md:gap-4 md:text-lg md:leading-normal [&::-webkit-details-marker]:hidden">
               {fr(item.q)}
               <Icon name="tabler:chevron-down" class="size-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
             </summary>
-            <p class="mt-3 text-pretty text-ink/70">{fr(item.a)}</p>
+            <p class="mt-2 text-sm text-pretty text-ink/70 md:mt-3 md:text-base">{fr(item.a)}</p>
           </details>
         ))
       }

@@ -27,6 +27,8 @@ export interface ServicePage {
   // Final call to action: "Un devis pour vos … ?" (text optional)
   ctaTitle: string;
   ctaText?: string;
+  // Phones: "Un devis pour" + these words (lime marker stroke behind them)
+  ctaShort: string;
 }
 
 // Same 3 settings on every page (frequency, hours, contact person),
@@ -65,6 +67,7 @@ export const servicePages: Record<string, ServicePage> = {
       { q: "Intervenez-vous sur plusieurs bâtiments du même site ?", a: "Oui. Nous couvrons l’ensemble de votre site, bâtiment par bâtiment, dans un même passage, et nous adaptons le temps d’intervention au nombre de niveaux et de locaux." },
     ],
     ctaTitle: "Un devis pour vos bureaux ?",
+    ctaShort: "vos bureaux",
   },
 
   // From the wireframe
@@ -99,6 +102,7 @@ export const servicePages: Record<string, ServicePage> = {
       { q: "Que se passe-t-il en cas d’incident ?", a: "Nous vous prévenons et nous traitons ce qui relève de l’entretien courant. Pour une remise en état plus lourde, nous vous faisons une proposition chiffrée." },
     ],
     ctaTitle: "Un devis pour l’entretien de vos parties communes ?",
+    ctaShort: "vos parties communes",
     ctaText: "Indiquez le nombre de bâtiments, de niveaux et de logements. Nous vous proposons un planning de passages et un prix clair.",
   },
 
@@ -133,6 +137,7 @@ export const servicePages: Record<string, ServicePage> = {
       { q: "Intervenez-vous sur plusieurs bâtiments d’un même site ?", a: "Oui. Nous adaptons l’intervention à l’ensemble de votre site, quel que soit le nombre de bâtiments." },
     ],
     ctaTitle: "Un devis pour votre site industriel ?",
+    ctaShort: "votre site industriel",
     ctaText: "Indiquez-nous la surface et le type d’activité : nous vous répondons sous 24 heures ouvrées.",
   },
 
@@ -168,6 +173,7 @@ export const servicePages: Record<string, ServicePage> = {
       { q: "Gérez-vous l’évacuation des déchets de chantier ?", a: "Nous évacuons les déchets légers issus du nettoyage. Les gros déchets de construction restent à la charge des entreprises du chantier." },
     ],
     ctaTitle: "Un devis pour la remise en état de votre chantier ?",
+    ctaShort: "votre chantier",
     ctaText: "Surface, nombre de niveaux, date de réception : donnez-nous ces éléments et nous vous confirmerons le passage.",
   },
 
@@ -203,6 +209,7 @@ export const servicePages: Record<string, ServicePage> = {
       { q: "Les vitrines d’entrée sont-elles incluses ?", a: "Oui, elles font partie des surfaces vitrées traitées lorsque vous les avez incluses dans la prestation. Nous le confirmons au devis." },
     ],
     ctaTitle: "Un devis pour vos surfaces vitrées ?",
+    ctaShort: "vos surfaces vitrées",
     ctaText: "Indiquez la surface vitrée, le nombre de niveaux et la fréquence souhaitée. Nous vous confirmerons ce qui est atteignable avant de donner un prix.",
   },
 
@@ -238,6 +245,7 @@ export const servicePages: Record<string, ServicePage> = {
       { q: "Pouvez-vous intervenir dans un immeuble occupé ?", a: "Oui. Nous privilégions les créneaux en dehors des heures de passage habituelles des résidents." },
     ],
     ctaTitle: "Un devis pour vos locaux poubelles ?",
+    ctaShort: "vos locaux poubelles",
     ctaText: "Nombre de bacs, nombre de locaux et rythme de collecte : donnez-nous ces éléments et nous vous proposerons un passage régulier.",
   },
 
@@ -273,6 +281,7 @@ export const servicePages: Record<string, ServicePage> = {
       { q: "Le devis est-il gratuit ?", a: "Oui, gratuit et sans engagement. Nous passons sur place si nécessaire pour évaluer la surface et le temps d’intervention." },
     ],
     ctaTitle: "Un devis pour la remise en état de votre local ?",
+    ctaShort: "votre local",
     ctaText: "État du lieu, surface et date limite : indiquez-nous ces éléments et nous vous proposerons une date de passage.",
   },
 };
