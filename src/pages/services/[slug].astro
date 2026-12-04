@@ -176,19 +176,48 @@ const beads = [
   </section>
 
   <!-- 4. FAQ -->
-  <Faq title="Questions fréquentes" intro={page.faqIntro} items={page.faq} spacing="pb-28 md:pb-40" />
+  <Faq title="Questions fréquentes" mobileTitle="FAQ" intro={page.faqIntro} items={page.faq} spacing="pb-16 md:pb-40" />
 
   <!-- 5. Final call to action: no box, the two buttons are stickers
        (scalloped devis badge + round phone sticker), tilted opposite ways
        and not on the same line, like stuck on by hand -->
-  <section class:list={[sectionX, "pb-28 text-center md:pb-40"]}>
-    <h2 class="mx-auto max-w-5xl text-3xl leading-tight font-semibold text-pretty md:text-5xl">
-      {fr(page.ctaTitle)}
-    </h2>
-    <p class="mx-auto mt-5 max-w-4xl text-lg text-pretty text-ink/70">
-      {fr(page.ctaText ?? "Décrivez-nous vos locaux : nous vous répondons sous 24 heures ouvrées avec une proposition adaptée.")}
-    </p>
-    <StickerCluster class="mt-8" />
+  <section class:list={[sectionX, "pb-14 text-center md:pb-40"]}>
+    <!-- PHONES (md:hidden): like the end of the home page. "Un devis pour"
+         then the short words (ctaShort) with the lime marker stroke behind
+         them + a sparkle, the description (smaller), the sticker cluster at 85 % with its
+         phone arrows ("Cliquez !" / "Appelez !") -->
+    <div class="md:hidden">
+      <h2 class="text-[1.6rem] leading-[1.3] font-semibold">
+        Un devis pour<br />
+        <span class="relative inline-block -rotate-2 whitespace-nowrap">
+          <span class="absolute inset-x-[-0.15em] bottom-[0.08em] h-[0.42em] -skew-x-6 rounded-sm bg-accent/70" aria-hidden="true"></span>
+          <span class="relative">{page.ctaShort}&nbsp;?</span>
+          <Sparkle class="absolute -top-3 -right-7 size-6" />
+        </span>
+      </h2>
+      <!-- The page's description, smaller: it tells the client what to
+           send for the quote, so it stays on phones too -->
+      <p class="mt-3 text-sm text-pretty text-ink/70">
+        {fr(page.ctaText ?? "Décrivez-nous vos locaux : nous vous répondons sous 24 heures ouvrées avec une proposition adaptée.")}
+      </p>
+      <!-- 352 × 288 cluster scaled to 85 % (box = 245 px tall) -->
+      <div class="relative -mx-6 mt-4 h-[245px]">
+        <div class="absolute top-0 left-1/2 w-[22rem] origin-top -translate-x-1/2 scale-85">
+          <StickerCluster phoneArrows class="h-72 w-[22rem]" />
+        </div>
+      </div>
+    </div>
+
+    <!-- FROM md UP: unchanged -->
+    <div class="hidden md:block">
+      <h2 class="mx-auto max-w-5xl text-3xl leading-tight font-semibold text-pretty md:text-5xl">
+        {fr(page.ctaTitle)}
+      </h2>
+      <p class="mx-auto mt-5 max-w-4xl text-lg text-pretty text-ink/70">
+        {fr(page.ctaText ?? "Décrivez-nous vos locaux : nous vous répondons sous 24 heures ouvrées avec une proposition adaptée.")}
+      </p>
+      <StickerCluster class="mt-8" />
+    </div>
   </section>
 </BaseLayout>
 
