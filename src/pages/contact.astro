@@ -8,7 +8,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import TitleStreak from "../components/TitleStreak.astro";
 import Faq from "../components/Faq.astro";
 import { site, phoneHref, emailHref, web3formsKey } from "../data/site";
-import { sectionX } from "../lib/layout";
+import { sectionX, gradientText } from "../lib/layout";
+import Sparkle from "../components/Sparkle.astro";
 import { glossy, glossyBlue, glossyGradient, arrow } from "../lib/buttons";
 // Temporary stock photo (Unsplash), like the other photos on the site
 import photo from "../assets/contact.jpg";
@@ -35,8 +36,36 @@ const tile =
   description="Une question sur le nettoyage de vos locaux à Montpellier ou dans l’Hérault ? Appelez-nous ou écrivez-nous : réponse sous 24 heures ouvrées."
 >
   <!-- 1. Intro -->
-  <section class:list={[sectionX, "pt-16 md:pt-24"]}>
-    <div class="rounded-4xl border border-white bg-linear-to-br from-white/80 to-powder/40 px-6 py-14 text-center shadow-[0_24px_60px_-24px_rgb(22_50_79/0.3)] md:py-20">
+  <section class:list={[sectionX, "pt-6 md:pt-24"]}>
+    <!-- PHONES (md:hidden): a compact card. The title and the bubble, then
+         two big tiles side by side: "Appeler" (tel: link) and "Écrire"
+         (jumps down to the form), and the hours on one line -->
+    <div class="rounded-3xl border border-white bg-linear-to-br from-white/80 to-powder/40 px-5 pt-9 pb-6 text-center shadow-[0_24px_60px_-24px_rgb(22_50_79/0.3)] md:hidden">
+      <h1 class="flex flex-col items-center gap-3 text-[2rem] leading-tight font-semibold">
+        Une question&nbsp;?
+        <span class="speech relative inline-block -rotate-3 rounded-3xl bg-linear-to-b from-[#d4ec8e] to-accent px-5 pt-1.5 pb-2 backface-hidden">
+          Parlons&#8209;en
+          <svg viewBox="-4 -2 34 30" class="absolute top-full left-5 -mt-1.5 h-6 w-7 overflow-visible" aria-hidden="true">
+            <path d="M0 0 L6 24 L26 0" fill="var(--color-accent)" />
+          </svg>
+        </span>
+      </h1>
+      <div class="mt-8 grid grid-cols-2 gap-3">
+        <a href={phoneHref} class="flex flex-col items-center gap-2 rounded-2xl bg-linear-to-br from-secondary to-primary px-3 py-4 font-heading font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.4),0_14px_28px_-14px_rgb(49_123_185/0.8)] transition active:scale-[0.97]">
+          <Icon name="tabler:phone" class="size-6" />Appeler
+        </a>
+        <a href="#contact-form" class="flex flex-col items-center gap-2 rounded-2xl bg-white px-3 py-4 font-heading font-semibold text-primary shadow-[0_14px_28px_-16px_rgb(22_50_79/0.5)] ring-1 ring-ink/5 transition active:scale-[0.97]">
+          <Icon name="tabler:mail" class="size-6" />Écrire
+        </a>
+      </div>
+      <p class="mt-4 flex items-center justify-center gap-1.5 text-xs text-ink/60">
+        <Icon name="tabler:clock" class="size-4 text-primary" />
+        Lun.–ven., <b class="font-heading text-ink">9h–12h</b> et <b class="font-heading text-ink">14h–18h</b>
+      </p>
+    </div>
+
+    <!-- FROM md UP (hidden md:block): the big card, unchanged -->
+    <div class="hidden rounded-4xl border border-white bg-linear-to-br from-white/80 to-powder/40 px-6 py-14 text-center shadow-[0_24px_60px_-24px_rgb(22_50_79/0.3)] md:block md:py-20">
       <!-- "Parlons-en" in a glossy lime speech bubble, slightly tilted;
            wraps under on phones -->
       <h1 class="flex flex-wrap items-center justify-center gap-x-5 gap-y-4 text-4xl leading-tight font-semibold md:text-6xl">
@@ -73,9 +102,26 @@ const tile =
   </section>
 
   <!-- 2. Form + photo -->
-  <section class:list={[sectionX, "py-20 md:py-28"]}>
+  <section class:list={[sectionX, "pt-14 pb-16 md:py-28"]}>
     <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
       <div>
+        <!-- PHONES (md:hidden): centred title ("nous" in the gradient +
+             sparkle), a short sentence, and the email as a small white tag
+             (the phone is already in the "Appeler" tile above) -->
+        <div class="text-center md:hidden">
+          <h2 class="text-[1.75rem] leading-tight font-semibold">
+            Écrivez&#8209;<span class={gradientText}>nous</span><Sparkle class="ml-1 size-6 -translate-y-3" />
+          </h2>
+          <p class="mt-2 text-sm text-pretty text-ink/70">
+            Quelques lignes suffisent&nbsp;: nous vous répondons sous 24&nbsp;heures ouvrées.
+          </p>
+          <a href={emailHref} class="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-primary shadow-[0_8px_18px_-10px_rgb(22_50_79/0.5)] ring-1 ring-ink/5">
+            <Icon name="tabler:mail" class="size-4" />{site.email}
+          </a>
+        </div>
+
+        <!-- FROM md UP (hidden md:block): title, streak, text, phone + email -->
+        <div class="hidden md:block">
         <h2 class="text-3xl leading-tight font-semibold text-balance md:text-4xl">Écrivez-nous</h2>
         <TitleStreak class="mt-5" />
         <p class="mt-6 text-lg text-pretty text-ink/70">
@@ -98,12 +144,13 @@ const tile =
             </div>
           </li>
         </ul>
+        </div>
 
         <form
           id="contact-form"
           action="https://api.web3forms.com/submit"
           method="POST"
-          class="mt-10 flex flex-col gap-6 rounded-4xl border border-white bg-white/60 p-6 shadow-[0_24px_60px_-24px_rgb(22_50_79/0.35)] backdrop-blur-xl md:p-8"
+          class="mt-7 flex scroll-mt-24 flex-col gap-6 rounded-3xl md:mt-10 md:rounded-4xl border border-white bg-white/60 p-6 shadow-[0_24px_60px_-24px_rgb(22_50_79/0.35)] backdrop-blur-xl md:p-8"
         >
           <!-- Web3Forms settings (hidden) + honeypot against bots -->
           <input type="hidden" name="access_key" value={web3formsKey} />
@@ -165,7 +212,7 @@ const tile =
   </section>
 
   <!-- 3. FAQ -->
-  <Faq title="Avant de nous contacter" intro="Ce qu’on nous demande le plus souvent avant un premier appel." items={faq} />
+  <Faq title="Avant de nous contacter" mobileTitle="FAQ" intro="Ce qu’on nous demande le plus souvent avant un premier appel." items={faq} />
 </BaseLayout>
 
 <script>
