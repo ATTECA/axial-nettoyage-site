@@ -48,6 +48,17 @@ export const mapsHref =
   "https://www.google.com/maps/search/?api=1&query=" +
   encodeURIComponent(site.address);
 
+// Towns served (zone section + the business card for Google in
+// BaseLayout). The first 3 are the main ones the client wants to be found
+// for on Google: shown first and in blue. ‑ = non-breaking hyphen.
+export const mainTowns = ["Montpellier", "Sète", "Frontignan"];
+export const communes = [
+  ...mainTowns,
+  "Castelnau‑le‑Lez", "Lattes", "Pérols", "Mauguio", "Juvignac",
+  "Saint‑Jean‑de‑Védas", "Lunel", "Béziers", "Agde",
+  "Pézenas", "Clermont‑l’Hérault", "Lodève", "Ganges",
+];
+
 // title + slug: used by the header, the footer and the home page
 // description + icon: used by the services section of the home page
 // (  = non-breaking space before ":" in French)
