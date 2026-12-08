@@ -70,6 +70,38 @@ export const servicePages: Record<string, ServicePage> = {
     ctaShort: "vos bureaux",
   },
 
+  // Requested by the client (December 2026): the 5 services they listed,
+  // with the accent on seriousness, hygiene and quality
+  "cabinets-medicaux": {
+    eyebrow: "Cabinets médicaux",
+    title: "Une hygiène ",
+    highlight: "irréprochable",
+    titleEnd: " pour votre cabinet médical",
+    intro:
+      "Axial Nettoyage assure le nettoyage et la désinfection des cabinets médicaux et paramédicaux de Montpellier et de l’Hérault. Des protocoles rigoureux, des produits adaptés et une équipe sérieuse, pour accueillir vos patients dans un cabinet sain et soigné.",
+    seo: "Nettoyage et désinfection de cabinets médicaux à Montpellier et dans l’Hérault : salles d’attente, consultations, sanitaires, points de contact. Devis gratuit.",
+    includedIntro: "Un entretien sérieux, pensé pour les exigences d’hygiène d’un lieu de soins.",
+    included: [
+      { icon: "tabler:spray", title: "Surfaces", text: "Nettoyage et désinfection des surfaces, du mobilier et des plans de travail." },
+      { icon: "tabler:armchair", title: "Salles d’attente et de consultation", text: "Entretien des salles d’attente et des salles de consultation." },
+      { icon: "tabler:bucket", title: "Sols et sanitaires", text: "Nettoyage des sols et désinfection des sanitaires." },
+      { icon: "tabler:hand-finger", title: "Points de contact", text: "Désinfection des poignées, interrupteurs et autres surfaces que tout le monde touche." },
+      { icon: "tabler:calendar-repeat", title: "Entretien régulier", text: "Des passages planifiés, adaptés au rythme de votre cabinet." },
+    ],
+    settingsIntro: "Un protocole défini ensemble, selon votre cabinet et vos horaires de consultation.",
+    settings: settings("Quotidienne, plusieurs fois par semaine ou sur mesure."),
+    faqIntro: "Ce qu’on nous demande le plus souvent avant de confier l’entretien d’un cabinet médical.",
+    faq: [
+      { q: "Utilisez-vous des produits désinfectants ?", a: "Oui. Nous utilisons des produits désinfectants professionnels adaptés aux surfaces d’un cabinet médical, en respectant leur mode d’emploi pour un résultat efficace." },
+      { q: "Intervenez-vous en dehors des consultations ?", a: "Oui. Nous passons avant l’ouverture, après la dernière consultation ou à l’heure qui vous convient, pour ne jamais gêner vos patients." },
+      { q: "Combien coûte le nettoyage d’un cabinet médical ?", a: "Le prix dépend de la surface, du nombre de salles et de la fréquence. Après une visite de votre cabinet, nous vous remettons un devis gratuit et détaillé, sans engagement." },
+      { q: "Travaillez-vous aussi avec les cabinets paramédicaux ?", a: "Oui : kinésithérapeutes, infirmiers, centres de santé… Nous adaptons notre intervention à votre activité et à vos locaux." },
+    ],
+    ctaTitle: "Un devis pour votre cabinet médical ?",
+    ctaShort: "votre cabinet",
+    ctaText: "Indiquez la surface, le nombre de salles et la fréquence souhaitée : nous vous proposons un entretien adapté et un prix clair.",
+  },
+
   // From the wireframe
   "parties-communes": {
     eyebrow: "Parties communes",

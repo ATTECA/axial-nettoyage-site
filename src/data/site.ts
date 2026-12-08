@@ -60,6 +60,13 @@ export const services = [
       "Bureaux, open spaces et sanitaires, entretenus avant l’arrivée ou après le départ de vos équipes.",
   },
   {
+    title: "Nettoyage de cabinets médicaux",
+    slug: "cabinets-medicaux",
+    icon: "tabler:stethoscope",
+    description:
+      "Salles d’attente, salles de consultation et sanitaires nettoyés et désinfectés avec rigueur, pour un cabinet sain à chaque consultation.",
+  },
+  {
     title: "Entretien des parties communes",
     slug: "parties-communes",
     icon: "tabler:stairs",
