@@ -137,7 +137,7 @@ Le site est hébergé sur **Cloudflare Workers**, en tant que site statique. Clo
 
 - Adresse : 48 rue Claude Balbastre, 34070 Montpellier ([Google Maps](https://share.google/bAvtMGjbU4ze1OFN8))
 - Téléphone : 07 64 00 86 49
-- E-mail (affiché et réception des demandes) : axial.nettoyage34@gmail.com
+- E-mail (affiché et réception des demandes) : contact@axialnettoyage.fr
 - Horaires du standard : du lundi au vendredi, 9h–12h et 14h–18h
 - Interventions possibles tôt le matin, le soir et le week-end (à indiquer clairement sur le site)
 - Réseaux sociaux, fiche Google, avis : aucun pour le moment

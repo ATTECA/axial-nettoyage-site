@@ -2,12 +2,12 @@ export const site = {
   name: "Axial Nettoyage",
   legalName: "Axial Nettoyage SASU",
   phone: "07 64 00 86 49",
-  email: "axial.nettoyage34@gmail.com",
+  email: "contact@axialnettoyage.fr",
   address: "48 rue Claude Balbastre, 34070 Montpellier",
   hours: "Lundi au vendredi, 9h–12h et 14h–18h",
   // ‑ = non-breaking hyphen: "week-end" never splits across two lines
   hoursNote: "Interventions tôt le matin, le soir ou le week‑end",
-  zone: "Montpellier et tout l’Hérault",
+  zone: "Montpellier et tout le département de l’Hérault (34)",
 };
 
 // Company details for the legal pages (/mentions-legales, /confidentialite).
