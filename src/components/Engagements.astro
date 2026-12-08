@@ -1,0 +1,73 @@
+---
+// "Nos engagements": the 3 pillars the client asked to put forward
+// (December 2026: "le sérieux, l'hygiène et la qualité de nos
+// prestations"). Used on the service pages, before the FAQ.
+// Computer: 3 white glass cards side by side, icon on top, centred.
+// Phones: one glass block, 3 rows (icon left, text right), like "Pour qui"
+// on the home page.
+import { Icon } from "astro-icon/components";
+import Sparkle from "./Sparkle.astro";
+import { sectionX, gradientText } from "../lib/layout";
+
+const pillars = [
+  {
+    icon: "tabler:shield-check",
+    title: "Sérieux",
+    text: "Des horaires respectés, une équipe assurée et un responsable qui suit votre contrat dans la durée.",
+  },
+  {
+    icon: "tabler:spray",
+    title: "Hygiène",
+    text: "Des produits professionnels adaptés à chaque surface, et une désinfection soignée des zones sensibles.",
+  },
+  {
+    icon: "tabler:sparkles",
+    title: "Qualité",
+    text: "15 ans d’expérience et le bon matériel, pour un résultat impeccable à chaque passage.",
+  },
+];
+
+const glass =
+  "border border-white/60 bg-linear-to-br from-white/85 via-white/70 to-white/60 shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_24px_60px_-24px_rgb(22_50_79/0.5)] backdrop-blur-2xl";
+const tile =
+  "flex shrink-0 items-center justify-center bg-linear-to-br from-secondary to-primary text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_8px_18px_-8px_rgb(49_123_185/0.7)]";
+---
+
+<section class:list={[sectionX, "pb-16 md:pb-40"]}>
+  <!-- whitespace-nowrap: the sparkle stays next to "engagements" -->
+  <h2 class="text-center text-[1.75rem] leading-tight font-semibold md:text-5xl">
+    Nos <span class="whitespace-nowrap"><span class={gradientText}>engagements</span><Sparkle class="ml-1 size-6 -translate-y-3 md:size-9 md:-translate-y-5" /></span>
+  </h2>
+
+  <!-- PHONES (md:hidden): one block, 3 rows -->
+  <ul class:list={[glass, "mt-7 divide-y divide-ink/10 rounded-3xl px-5 py-2 md:hidden"]}>
+    {
+      pillars.map((p) => (
+        <li class="flex gap-4 py-4">
+          <span class:list={[tile, "size-11 rounded-2xl"]}>
+            <Icon name={p.icon} class="size-5" />
+          </span>
+          <div>
+            <h3 class="font-semibold">{p.title}</h3>
+            <p class="mt-1 text-sm text-pretty text-ink/70">{p.text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+
+  <!-- FROM md UP (hidden md:grid): 3 cards side by side -->
+  <ul class="mx-auto mt-12 hidden max-w-6xl gap-6 md:grid md:grid-cols-3">
+    {
+      pillars.map((p) => (
+        <li class:list={[glass, "rounded-4xl p-8 text-center"]}>
+          <span class:list={[tile, "mx-auto size-14 rounded-full ring-4 ring-white"]}>
+            <Icon name={p.icon} class="size-7" />
+          </span>
+          <h3 class="mt-4 font-heading text-xl font-semibold">{p.title}</h3>
+          <p class="mt-2 text-pretty text-ink/70">{p.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
