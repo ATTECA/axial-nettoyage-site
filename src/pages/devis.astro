@@ -280,7 +280,7 @@ const tile =
   <section class:list={[sectionX, "pb-16 md:pb-28"]}>
     <!-- PHONES (md:hidden): centred title ("après l'envoi" in the gradient
          + sparkle), then the 4 steps centred, each a round icon + title +
-         short text (step.short), linked by small hand-drawn arrows -->
+         short text (step.short), linked by two stacked chevrons -->
     <div class="md:hidden">
       <h2 class="text-center text-[1.75rem] leading-tight font-semibold">
         Ce qui se passe <span class="whitespace-nowrap"><span class={gradientText}>après l’envoi</span><Sparkle class="ml-1 size-6 -translate-y-3" /></span>
@@ -293,11 +293,13 @@ const tile =
             </span>
             <h3 class="mt-2 font-semibold">{s.title}</h3>
             <p class="text-sm text-ink/70">{s.short}</p>
+            {/* Two stacked chevrons (pale blue, then lime) that bob
+                gently downwards (.cascade, style at the bottom) */}
             {i < steps.length - 1 && (
-              <svg viewBox="0 0 24 34" class="my-2 h-8 w-6" aria-hidden="true">
-                <path d="M12 2 C 4 12, 20 18, 12 28" fill="none" stroke="#317bb9" stroke-width="2.2" stroke-linecap="round" />
-                <path d="M7 24 L12 30 L17 24" fill="none" stroke="#317bb9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
+              <span class="cascade my-3 flex flex-col items-center -space-y-3.5" aria-hidden="true">
+                <Icon name="tabler:chevron-down" class="size-7 text-primary/40" />
+                <Icon name="tabler:chevron-down" class="size-7 text-accent" />
+              </span>
             )}
           </li>
         ))}
@@ -334,3 +336,25 @@ const tile =
     });
   }
 </script>
+
+<style>
+  /* "Ce qui se passe après l'envoi" on phones: the chevrons between the
+     steps bob gently down and back up */
+  .cascade {
+    animation: cascade 1.8s ease-in-out infinite;
+  }
+  @keyframes cascade {
+    0%,
+    100% {
+      translate: 0 -2px;
+    }
+    50% {
+      translate: 0 4px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cascade {
+      animation: none;
+    }
+  }
+</style>
