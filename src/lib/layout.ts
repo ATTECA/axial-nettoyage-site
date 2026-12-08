@@ -15,8 +15,10 @@ export const eyebrow =
 // Gradient word in a title (light blue -> lime), like "propreté" in the hero.
 // Use it on ONE word per title, and not on every section, so it stays special.
 // Usage: <span class={gradientText}>propreté</span>
+// whitespace-nowrap: the coloured words always stay on one line together
+// ("matériel professionnel", "sans perturber"…)
 export const gradientText =
-  "bg-linear-to-r from-secondary to-accent bg-clip-text text-transparent";
+  "bg-linear-to-r from-secondary to-accent bg-clip-text text-transparent whitespace-nowrap";
 
 // Squeegee streak under a title: slanted lime line fading out to the right.
 // No width here: add it where it's used (w-28 under big titles, smaller
