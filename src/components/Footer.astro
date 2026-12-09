@@ -1,7 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import Logo from "../assets/logo.svg";
-import { site, services, phoneHref, emailHref, mapsHref } from "../data/site";
+import { site, services, phoneHref, emailHref, mapsHref, hoursText } from "../data/site";
 import { streak } from "../lib/layout";
 import WaveRibbon from "./WaveRibbon.astro";
 
@@ -198,7 +198,7 @@ const contacts = [
           <Icon name="tabler:clock" class="mt-0.5 size-5 shrink-0 text-accent" />
           <div>
             <p class="font-heading text-sm font-semibold">Horaires</p>
-            <p class="mt-1 text-sm text-white/75">{site.hours}</p>
+            <p class="mt-1 text-sm text-white/75">{hoursText}</p>
             <p class="text-sm text-white/75">{site.hoursNote}</p>
           </div>
         </div>

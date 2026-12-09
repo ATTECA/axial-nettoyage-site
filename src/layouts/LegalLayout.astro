@@ -20,7 +20,8 @@ const { title, description, heading, highlight } = Astro.props;
 <BaseLayout title={title} description={description}>
   <section class:list={[sectionX, "pt-16 md:pt-24"]}>
     <div class="rounded-4xl border border-white bg-linear-to-br from-white/80 to-powder/40 px-6 py-14 text-center shadow-[0_24px_60px_-24px_rgb(22_50_79/0.3)] md:py-20">
-      <h1 class="text-4xl leading-tight font-semibold text-balance md:text-6xl">
+      <!-- Phones: smaller, so "de confidentialité" (kept together) fits -->
+      <h1 class="text-[1.75rem] leading-tight font-semibold text-balance sm:text-4xl md:text-6xl">
         {heading} <span class={gradientText}>{highlight}</span>
       </h1>
       <p class="mt-5 text-ink/60">Dernière mise à jour&nbsp;: {legal.updated}</p>

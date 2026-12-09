@@ -57,13 +57,16 @@ const photoFor = (slug: string) =>
     PHONE AND SMALL TABLET (md:hidden): a 2-column grid of photo tiles, the
     title on the photo, darkened at the bottom so it stays readable.
     The blue arrow circle (same as the "En savoir plus" buttons) shows that
-    each tile can be tapped. 7 services = 3 rows of 2, then the last one
+    each tile can be tapped. Rows of 2; with an odd number of services the
+    last one goes
     across the full width (col-span-2, wider photo).
   -->
   <ul class="mt-10 grid grid-cols-2 gap-3 md:hidden">
     {
       services.map((service, index) => {
-        const last = index === services.length - 1;
+        // Last tile across the full width only when the count is odd (so
+        // no tile is left alone on its row)
+        const last = index === services.length - 1 && services.length % 2 === 1;
         return (
           <li class:list={[last && "col-span-2"]}>
             <a

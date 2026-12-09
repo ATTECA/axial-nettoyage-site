@@ -42,11 +42,33 @@ export const web3formsKey = "40ad777f-99be-4596-a71d-14a83d7a751f";
 // Links built from the info above, shared by the header and the footer
 // "07 64 00 86 49" -> "tel:+33764008649": tapping it starts a call on a phone
 export const phoneHref = "tel:+33" + site.phone.replace(/\s/g, "").slice(1);
+// The hours written out in full, for sentences:
+// "Lundi au vendredi, 9h–12h et 14h–18h"
+// -> "Lundi au vendredi, de 9h à 12h et de 14h à 18h"
+const [hoursDays, hoursSlots] = site.hours.split(", ");
+export const hoursText =
+  hoursDays + ", " +
+  hoursSlots
+    .split(" et ")
+    .map((slot) => { const [start, end] = slot.split("–"); return `de ${start} à ${end}`; })
+    .join(" et ");
+
 export const emailHref = "mailto:" + site.email;
 // Opens the address in Google Maps (app on phone, website on computer)
 export const mapsHref =
   "https://www.google.com/maps/search/?api=1&query=" +
   encodeURIComponent(site.address);
+
+// Towns served (zone section + the business card for Google in
+// BaseLayout). The first 3 are the main ones the client wants to be found
+// for on Google: shown first and in blue. ‑ = non-breaking hyphen.
+export const mainTowns = ["Montpellier", "Sète", "Frontignan"];
+export const communes = [
+  ...mainTowns,
+  "Castelnau‑le‑Lez", "Lattes", "Pérols", "Mauguio", "Juvignac",
+  "Saint‑Jean‑de‑Védas", "Lunel", "Béziers", "Agde",
+  "Pézenas", "Clermont‑l’Hérault", "Lodève", "Ganges",
+];
 
 // title + slug: used by the header, the footer and the home page
 // description + icon: used by the services section of the home page
@@ -58,6 +80,13 @@ export const services = [
     icon: "tabler:building",
     description:
       "Bureaux, open spaces et sanitaires, entretenus avant l’arrivée ou après le départ de vos équipes.",
+  },
+  {
+    title: "Nettoyage de cabinets médicaux",
+    slug: "cabinets-medicaux",
+    icon: "tabler:stethoscope",
+    description:
+      "Salles d’attente, salles de consultation et sanitaires nettoyés et désinfectés avec rigueur, pour un cabinet sain à chaque consultation.",
   },
   {
     title: "Entretien des parties communes",

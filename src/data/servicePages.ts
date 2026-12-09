@@ -14,6 +14,9 @@ export interface ServicePage {
   highlight: string;
   titleEnd?: string;
   intro: string;
+  // Google: the page title is "<seoTitle> à Montpellier, Sète,
+  // Frontignan | Axial Nettoyage" (short, so it isn't cut in the results)
+  seoTitle: string;
   // Meta description for Google (≈ 150 characters)
   seo: string;
   // "Ce que comprend la prestation"
@@ -48,7 +51,8 @@ export const servicePages: Record<string, ServicePage> = {
     titleEnd: " vos équipes",
     intro:
       "Axial Nettoyage entretient les bureaux, open spaces et sanitaires des entreprises de Montpellier et de l’Hérault. Nos équipes passent avant l’arrivée de vos collaborateurs ou après leur départ, avec le matériel et les produits adaptés à vos surfaces.",
-    seo: "Nettoyage et entretien de bureaux à Montpellier et dans l’Hérault : open spaces, sanitaires, cuisines. Interventions hors de vos horaires. Devis gratuit.",
+    seoTitle: "Nettoyage de bureaux",
+    seo: "Nettoyage de bureaux à Montpellier, Sète, Frontignan et dans l’Hérault : open spaces, sanitaires, cuisines, hors de vos horaires. Devis gratuit.",
     includedIntro: "Un entretien complet de vos espaces de travail, adapté à leur usage.",
     included: [
       { icon: "tabler:desk", title: "Bureaux et postes de travail", text: "Dépoussiérage des bureaux, du mobilier et des équipements." },
@@ -70,6 +74,39 @@ export const servicePages: Record<string, ServicePage> = {
     ctaShort: "vos bureaux",
   },
 
+  // Requested by the client (December 2026): the 5 services they listed,
+  // with the accent on seriousness, hygiene and quality
+  "cabinets-medicaux": {
+    eyebrow: "Cabinets médicaux",
+    title: "Une hygiène ",
+    highlight: "irréprochable",
+    titleEnd: " pour votre cabinet médical",
+    intro:
+      "Axial Nettoyage assure le nettoyage et la désinfection des cabinets médicaux et paramédicaux de Montpellier et de l’Hérault. Des protocoles rigoureux, des produits adaptés et une équipe sérieuse, pour accueillir vos patients dans un cabinet sain et soigné.",
+    seoTitle: "Nettoyage de cabinets médicaux",
+    seo: "Nettoyage et désinfection de cabinets médicaux à Montpellier, Sète, Frontignan et dans l’Hérault : salles d’attente, sanitaires. Devis gratuit.",
+    includedIntro: "Un entretien sérieux, pensé pour les exigences d’hygiène d’un lieu de soins.",
+    included: [
+      { icon: "tabler:spray", title: "Surfaces", text: "Nettoyage et désinfection des surfaces, du mobilier et des plans de travail." },
+      { icon: "tabler:armchair", title: "Salles d’attente et de consultation", text: "Entretien des salles d’attente et des salles de consultation." },
+      { icon: "tabler:bucket", title: "Sols et sanitaires", text: "Nettoyage des sols et désinfection des sanitaires." },
+      { icon: "tabler:hand-finger", title: "Points de contact", text: "Désinfection des poignées, interrupteurs et autres surfaces que tout le monde touche." },
+      { icon: "tabler:calendar-repeat", title: "Entretien régulier", text: "Des passages planifiés, adaptés au rythme de votre cabinet." },
+    ],
+    settingsIntro: "Un protocole défini ensemble, selon votre cabinet et vos horaires de consultation.",
+    settings: settings("Quotidienne, plusieurs fois par semaine ou sur mesure."),
+    faqIntro: "Ce qu’on nous demande le plus souvent avant de confier l’entretien d’un cabinet médical.",
+    faq: [
+      { q: "Utilisez-vous des produits désinfectants ?", a: "Oui. Nous utilisons des produits désinfectants professionnels adaptés aux surfaces d’un cabinet médical, en respectant leur mode d’emploi pour un résultat efficace." },
+      { q: "Intervenez-vous en dehors des consultations ?", a: "Oui. Nous passons avant l’ouverture, après la dernière consultation ou à l’heure qui vous convient, pour ne jamais gêner vos patients." },
+      { q: "Combien coûte le nettoyage d’un cabinet médical ?", a: "Le prix dépend de la surface, du nombre de salles et de la fréquence. Après une visite de votre cabinet, nous vous remettons un devis gratuit et détaillé, sans engagement." },
+      { q: "Travaillez-vous aussi avec les cabinets paramédicaux ?", a: "Oui : kinésithérapeutes, infirmiers, centres de santé… Nous adaptons notre intervention à votre activité et à vos locaux." },
+    ],
+    ctaTitle: "Un devis pour votre cabinet médical ?",
+    ctaShort: "votre cabinet",
+    ctaText: "Indiquez la surface, le nombre de salles et la fréquence souhaitée : nous vous proposons un entretien adapté et un prix clair.",
+  },
+
   // From the wireframe
   "parties-communes": {
     eyebrow: "Parties communes",
@@ -78,7 +115,8 @@ export const servicePages: Record<string, ServicePage> = {
     titleEnd: ", du hall au dernier étage",
     intro:
       "Halls, escaliers, ascenseurs, couloirs et locaux poubelles : nous entretenons les espaces partagés des copropriétés et des immeubles tertiaires de Montpellier et de l’Hérault, pour les syndics et les gestionnaires.",
-    seo: "Entretien des parties communes à Montpellier et dans l’Hérault : halls, escaliers, ascenseurs, couloirs, locaux poubelles. Pour syndics et gestionnaires. Devis gratuit.",
+    seoTitle: "Entretien des parties communes",
+    seo: "Entretien des parties communes à Montpellier, Sète, Frontignan et dans l’Hérault : halls, escaliers, ascenseurs. Pour syndics. Devis gratuit.",
     includedIntro: "Chaque passage couvre les mêmes zones, dans le même ordre. Vous savez ce qui a été fait, et où.",
     included: [
       { icon: "tabler:door", title: "Halls et entrées", text: "Sols, tapis et mobilier de l’entrée, pour une première impression nette." },
@@ -113,7 +151,8 @@ export const servicePages: Record<string, ServicePage> = {
     highlight: "propres et sûrs",
     intro:
       "Entrepôts, ateliers, locaux techniques et zones de stockage : nous assurons le nettoyage en profondeur des bâtiments industriels de Montpellier et de l’Hérault, avec un matériel adapté aux grandes surfaces.",
-    seo: "Nettoyage de bâtiments industriels à Montpellier et dans l’Hérault : entrepôts, ateliers, locaux techniques, zones de stockage. Matériel adapté aux grandes surfaces. Devis gratuit.",
+    seoTitle: "Nettoyage industriel",
+    seo: "Nettoyage industriel à Montpellier, Sète, Frontignan et dans l’Hérault : entrepôts, ateliers, locaux techniques. Devis gratuit.",
     includedIntro: "Un nettoyage adapté aux contraintes des sites industriels.",
     included: [
       { icon: "tabler:building-warehouse", title: "Sols industriels", text: "Lavage mécanisé des grandes surfaces." },
@@ -149,7 +188,8 @@ export const servicePages: Record<string, ServicePage> = {
     titleEnd: ", sans repasser derrière",
     intro:
       "Poussière de plâtre, résidus de colle, traces de peinture, sols et vitrages : nous remettons le chantier en état avant la réception, pour les entreprises du bâtiment et les maîtres d’ouvrage de l’Hérault.",
-    seo: "Nettoyage de fin de chantier dans l’Hérault : poussière de plâtre, colle, peinture, sols et vitrages remis en état avant la réception. Pour le bâtiment et les maîtres d’ouvrage. Devis gratuit.",
+    seoTitle: "Nettoyage de fin de chantier",
+    seo: "Nettoyage de fin de chantier à Montpellier, Sète, Frontignan et dans l’Hérault : poussières, traces, sols et vitrages avant réception. Devis gratuit.",
     includedIntro: "Ce que les travaux laissent derrière, et ce que notre passage couvre avant la réception.",
     included: [
       { icon: "tabler:wind", title: "Dépoussiérage complet", text: "Sols, murs, plinthes et toutes les surfaces touchées par les travaux." },
@@ -185,7 +225,8 @@ export const servicePages: Record<string, ServicePage> = {
     titleEnd: ", pour des locaux qui donnent envie d’entrer",
     intro:
       "Vitres intérieures et extérieures, baies vitrées, verrières et cloisons : nous entretenons les surfaces vitrées de vos locaux, sans traces ni coulures.",
-    seo: "Nettoyage de vitres à Montpellier et dans l’Hérault : vitres intérieures et extérieures, baies vitrées, verrières, cloisons. Sans traces ni coulures. Devis gratuit.",
+    seoTitle: "Nettoyage de vitres",
+    seo: "Nettoyage de vitres à Montpellier, Sète, Frontignan et dans l’Hérault : vitres, baies vitrées, verrières, sans traces. Devis gratuit.",
     includedIntro: "Ce que nous nettoyons sur vos surfaces vitrées, au-delà de la vitre elle-même.",
     included: [
       { icon: "tabler:window", title: "Vitres intérieures et extérieures", text: "Les deux faces des vitres accessibles, intérieur et extérieur." },
@@ -221,7 +262,8 @@ export const servicePages: Record<string, ServicePage> = {
     titleEnd: ", sans y penser",
     intro:
       "Sortie et rentrée des bacs selon le calendrier de collecte, nettoyage des conteneurs et des locaux poubelles : nous prenons en charge la gestion des déchets de votre immeuble, à Montpellier et dans tout l’Hérault.",
-    seo: "Gestion des conteneurs à déchets à Montpellier et dans l’Hérault : sortie et rentrée des bacs, lavage des conteneurs, nettoyage des locaux poubelles. Devis gratuit.",
+    seoTitle: "Nettoyage de conteneurs à déchets",
+    seo: "Gestion des conteneurs à déchets à Montpellier, Sète, Frontignan et dans l’Hérault : sortie des bacs, lavage, locaux poubelles. Devis gratuit.",
     includedIntro: "Tout ce qu’il faut pour que vos bacs soient au bon endroit, au bon moment, et propres.",
     included: [
       { icon: "tabler:trash", title: "Sortie des bacs", text: "Les conteneurs sortis la veille ou le matin de la collecte, selon le calendrier de votre commune." },
@@ -257,7 +299,8 @@ export const servicePages: Record<string, ServicePage> = {
     titleEnd: ", avant de le rouvrir ou de le rendre",
     intro:
       "Après une rénovation, un changement d’activité ou un déménagement : dépoussiérage, sols, sanitaires et vitres, pour les entreprises, les agences immobilières, les gestionnaires et les bailleurs de l’Hérault.",
-    seo: "Remise en état de locaux dans l’Hérault après rénovation, changement d’activité ou déménagement : dépoussiérage, sols, sanitaires, vitres. Devis gratuit.",
+    seoTitle: "Remise en état de locaux",
+    seo: "Remise en état de locaux à Montpellier, Sète, Frontignan et dans l’Hérault, après travaux ou déménagement. Devis gratuit.",
     includedIntro: "Un nettoyage complet pour rendre vos locaux prêts à être occupés.",
     included: [
       { icon: "tabler:wind", title: "Dépoussiérage", text: "Sols et surfaces dépoussiérés, y compris ceux que les travaux ont épargnés." },

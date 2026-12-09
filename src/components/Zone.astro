@@ -4,18 +4,17 @@
 // No address: Axial doesn't receive clients, they come to you.
 import { Icon } from "astro-icon/components";
 import ZoneMap from "./ZoneMap.astro";
-import { site, phoneHref } from "../data/site";
+import { site, phoneHref, communes, mainTowns } from "../data/site";
 import { sectionX, gradientText } from "../lib/layout";
 import TitleStreak from "./TitleStreak.astro";
 import Sparkle from "./Sparkle.astro";
 import { sticker } from "../lib/buttons";
 
-// Main towns. ‑ = non-breaking hyphen: a name never splits across two lines
-const communes = [
-  "Montpellier", "Castelnau‑le‑Lez", "Lattes", "Pérols", "Mauguio", "Juvignac",
-  "Saint‑Jean‑de‑Védas", "Lunel", "Sète", "Frontignan", "Béziers", "Agde",
-  "Pézenas", "Clermont‑l’Hérault", "Lodève", "Ganges",
-];
+// Towns: in site.ts. The first 3 (Montpellier, Sète, Frontignan) are in blue
+const main = mainTowns.length;
+// Sentence naming the main towns: Google gives more weight to a sentence
+// than to a list of pills
+const townsSentence = "Basés à Montpellier, nous intervenons aussi régulièrement à Sète, Frontignan et dans toutes les communes du département.";
 
 // "Lundi au vendredi, 9h–12h et 14h–18h" -> days + time slots, so the times
 // can be written in words: "de 9h à 12h et de 14h à 18h"
@@ -36,10 +35,11 @@ const tile =
     white contact card with the lime sticker overlapping its bottom.
   -->
   <div class="md:hidden">
-    <!-- whitespace-nowrap: "le département" stays together -->
+    <!-- whitespace-nowrap: the sparkle stays with "l'Hérault" -->
     <h2 class="text-[1.75rem] leading-tight font-semibold">
-      Montpellier et tout <span class="whitespace-nowrap">le département</span> de <span class={gradientText}>l’Hérault</span><Sparkle class="ml-1 size-6 -translate-y-3" />
+      Montpellier et tout le département de <span class="whitespace-nowrap"><span class={gradientText}>l’Hérault</span><Sparkle class="ml-1 size-6 -translate-y-3" /></span>
     </h2>
+    <p class="mt-3 text-sm text-pretty text-ink/70">{townsSentence}</p>
 
     <!-- 16/10 banner: the square map is cropped top and bottom, the whole
          department stays visible (see ZoneMap.astro) -->
@@ -58,7 +58,7 @@ const tile =
                 <li
                   class:list={[
                     "rounded-full border px-3 py-0.5 text-[13px] font-medium whitespace-nowrap shadow-[inset_0_1px_0_white]",
-                    i === 0
+                    i < main
                       ? "border-primary bg-linear-to-b from-secondary to-primary text-white"
                       : "border-white bg-white/70 text-ink/75",
                   ]}
@@ -119,8 +119,8 @@ const tile =
       </h2>
       <TitleStreak class="mt-5" />
       <p class="mt-5 max-w-xl text-lg text-pretty text-ink/70">
-        Un doute sur votre commune&nbsp;? Appelez-nous, nous vous répondons
-        directement.
+        {townsSentence} Un doute sur la vôtre&nbsp;? Appelez-nous, nous vous
+        répondons directement.
       </p>
 
       <!-- Towns as pills: reassures visitors, and the names are in the page
@@ -131,7 +131,7 @@ const tile =
             <li
               class:list={[
                 "rounded-full border px-3.5 py-1 text-sm font-medium shadow-[inset_0_1px_0_white]",
-                i === 0
+                i < main
                   ? "border-primary bg-linear-to-b from-secondary to-primary text-white"
                   : "border-white bg-white/70 text-ink/75",
               ]}

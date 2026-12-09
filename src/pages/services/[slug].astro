@@ -12,6 +12,7 @@ import TitleStreak from "../../components/TitleStreak.astro";
 import Faq from "../../components/Faq.astro";
 import StickerCluster from "../../components/StickerCluster.astro";
 import Bubbles from "../../components/Bubbles.astro";
+import Engagements from "../../components/Engagements.astro";
 import Sparkle from "../../components/Sparkle.astro";
 import PhotoPlaceholder from "../../components/PhotoPlaceholder.astro";
 import wetGlass from "../../assets/vitre-mouillee.jpg";
@@ -45,7 +46,7 @@ const beads = [
 ];
 ---
 
-<BaseLayout title={`${service.title} | Axial Nettoyage`} description={page.seo}>
+<BaseLayout title={`${page.seoTitle} à Montpellier, Sète, Frontignan | Axial Nettoyage`} description={page.seo}>
   <!-- 1. Hero: text + photo.
        PHONES (below md): the photo comes FIRST (max-md:order-1) as a wide
        banner, with the small label as a white sticker on its corner, then
@@ -175,10 +176,13 @@ const beads = [
     </div>
   </section>
 
-  <!-- 4. FAQ -->
+  <!-- 4. Our commitments: seriousness, hygiene, quality (client request) -->
+  <Engagements />
+
+  <!-- 5. FAQ -->
   <Faq title="Questions fréquentes" mobileTitle="FAQ" intro={page.faqIntro} items={page.faq} spacing="pb-16 md:pb-40" />
 
-  <!-- 5. Final call to action: no box, the two buttons are stickers
+  <!-- 6. Final call to action: no box, the two buttons are stickers
        (scalloped devis badge + round phone sticker), tilted opposite ways
        and not on the same line, like stuck on by hand -->
   <section class:list={[sectionX, "pb-14 text-center md:pb-40"]}>
