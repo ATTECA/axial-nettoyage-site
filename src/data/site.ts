@@ -10,6 +10,13 @@ export const site = {
   zone: "Montpellier et tout le département de l’Hérault (34)",
 };
 
+// Social media profiles: footer icons ("Suivez-nous") + Google (sameAs)
+export const socials = [
+  { label: "Facebook", icon: "tabler:brand-facebook", href: "https://www.facebook.com/profile.php?id=61597864670990" },
+  { label: "Instagram", icon: "tabler:brand-instagram", href: "https://www.instagram.com/axialnettoyage/" },
+  { label: "TikTok", icon: "tabler:brand-tiktok", href: "https://www.tiktok.com/@axialnettoyage" },
+];
+
 // Company details for the legal pages (/mentions-legales, /confidentialite).
 // From the company's official record (RCS Montpellier, 11/12/2024).
 // If a value is ever left empty, the page shows a highlighted

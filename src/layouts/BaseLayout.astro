@@ -5,7 +5,7 @@ import "@fontsource-variable/inter";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import BackToTop from "../components/BackToTop.astro";
-import { site, communes, services } from "../data/site";
+import { site, communes, services, socials } from "../data/site";
 
 interface Props {
   title: string;
@@ -54,6 +54,8 @@ const businessCard = {
     ...communes.map((town) => ({ "@type": "City", name: plain(town) })),
     { "@type": "AdministrativeArea", name: "Hérault" },
   ],
+  // Tells Google these profiles belong to the same company
+  sameAs: socials.map((s) => s.href),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Prestations de nettoyage",
