@@ -67,7 +67,7 @@ const serviceLink =
               <ul class="isolate">
                 {services.map((service) => (
                   <li>
-                    <a href={`/services/${service.slug}`} class={serviceLink}>
+                    <a href={`/services/${service.slug}/`} class={serviceLink}>
                       {service.title}
                     </a>
                   </li>
@@ -85,7 +85,7 @@ const serviceLink =
                   </p>
                 </div>
                 <a
-                  href="/devis"
+                  href="/devis/"
                   class:list={[
                     glossy,
                     glossyLime,
@@ -101,12 +101,12 @@ const serviceLink =
         </li>
 
         <li>
-          <a href="/devis" class={navLink}>
+          <a href="/devis/" class={navLink}>
             Devis
           </a>
         </li>
         <li>
-          <a href="/contact" class={navLink}>
+          <a href="/contact/" class={navLink}>
             Contact
           </a>
         </li>
@@ -204,7 +204,7 @@ const serviceLink =
             {services.map((service) => (
               <li>
                 <a
-                  href={`/services/${service.slug}`}
+                  href={`/services/${service.slug}/`}
                   class="flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-white/10 px-4 py-3 transition active:scale-[0.98] active:bg-white/20"
                 >
                   {service.title}
@@ -225,12 +225,12 @@ const serviceLink =
         </details>
       </li>
       <li>
-        <a href="/devis" class="block py-3">
+        <a href="/devis/" class="block py-3">
           Devis
         </a>
       </li>
       <li>
-        <a href="/contact" class="block py-3">
+        <a href="/contact/" class="block py-3">
           Contact
         </a>
       </li>
@@ -240,7 +240,7 @@ const serviceLink =
   <!-- Bottom: actions within thumb reach -->
   <div class="flex shrink-0 flex-col gap-3 px-5 pt-6 pb-8">
     <a
-      href="/devis"
+      href="/devis/"
       class:list={[glossy, glossyLime, "flex justify-center px-5 py-3.5"]}
     >
       Demander un devis

@@ -28,7 +28,7 @@ import { glossy, glossyBlue, glossyWhite, arrow } from "../lib/buttons";
           Retour à l’accueil
           <Icon name="tabler:arrow-right" class={arrow} />
         </a>
-        <a href="/devis" class:list={[glossy, glossyWhite, "flex justify-center px-7 py-3.5"]}>Demander un devis</a>
+        <a href="/devis/" class:list={[glossy, glossyWhite, "flex justify-center px-7 py-3.5"]}>Demander un devis</a>
       </div>
 
       <!-- The services, in case that's what the visitor was looking for -->
@@ -37,7 +37,7 @@ import { glossy, glossyBlue, glossyWhite, arrow } from "../lib/buttons";
         {services.map((service) => (
           <li>
             <a
-              href={`/services/${service.slug}`}
+              href={`/services/${service.slug}/`}
               class="inline-flex items-center gap-2 rounded-full border border-white bg-white/70 px-4 py-2 font-heading text-sm font-semibold text-ink shadow-[0_6px_16px_-8px_rgb(22_50_79/0.35)] transition hover:-translate-y-0.5 hover:text-primary"
             >
               <Icon name={service.icon} class="size-4 text-primary" />

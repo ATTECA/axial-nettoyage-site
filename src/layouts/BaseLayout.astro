@@ -61,7 +61,7 @@ const businessCard = {
     name: "Prestations de nettoyage",
     itemListElement: services.map((s) => ({
       "@type": "Offer",
-      itemOffered: { "@type": "Service", name: s.title, url: new URL(`/services/${s.slug}`, Astro.site).href },
+      itemOffered: { "@type": "Service", name: s.title, url: new URL(`/services/${s.slug}/`, Astro.site).href },
     })),
   },
 };

@@ -18,22 +18,22 @@ const columns = [
     title: "Services",
     links: services.map((service) => ({
       label: service.title,
-      href: `/services/${service.slug}`,
+      href: `/services/${service.slug}/`,
     })),
   },
   {
     title: "Navigation",
     links: [
       { label: "Accueil", href: "/" },
-      { label: "Demander un devis", href: "/devis" },
-      { label: "Contact", href: "/contact" },
+      { label: "Demander un devis", href: "/devis/" },
+      { label: "Contact", href: "/contact/" },
     ],
   },
   {
     title: "Informations légales",
     links: [
-      { label: "Mentions légales", href: "/mentions-legales" },
-      { label: "Politique de confidentialité", href: "/confidentialite" },
+      { label: "Mentions légales", href: "/mentions-legales/" },
+      { label: "Politique de confidentialité", href: "/confidentialite/" },
     ],
   },
 ];

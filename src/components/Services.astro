@@ -70,7 +70,7 @@ const photoFor = (slug: string) =>
         return (
           <li class:list={[last && "col-span-2"]}>
             <a
-              href={`/services/${service.slug}`}
+              href={`/services/${service.slug}/`}
               class:list={[
                 "relative isolate block overflow-hidden rounded-2xl bg-powder shadow-[0_16px_32px_-16px_rgb(22_50_79/0.5)] transition active:scale-[0.97]",
                 last ? "aspect-2/1" : "aspect-square",
@@ -106,7 +106,7 @@ const photoFor = (slug: string) =>
          screen readers. -->
     <li class="col-span-2">
       <a
-        href="/devis"
+        href="/devis/"
         class="relative block aspect-2624/1632 overflow-hidden rounded-2xl bg-primary shadow-[0_16px_32px_-16px_rgb(22_50_79/0.5)] transition active:scale-[0.97]"
       >
         <Image
@@ -173,7 +173,7 @@ const photoFor = (slug: string) =>
               Lifts a little on hover; group/pill makes the arrow slide (buttons.ts)
             -->
             <a
-              href={`/services/${service.slug}`}
+              href={`/services/${service.slug}/`}
               class="group/pill mt-7 inline-flex items-center gap-3 rounded-full border border-white/80 bg-white/60 py-1.5 pr-1.5 pl-5 font-heading text-sm font-semibold text-primary shadow-[inset_0_1px_0_white,0_8px_20px_-10px_rgb(22_50_79/0.35)] backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:bg-white/80"
             >
               En savoir plus
