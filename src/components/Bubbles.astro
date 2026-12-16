@@ -48,7 +48,12 @@ const columnShift = ["", "lg:translate-y-24", ""];
             class="bubble relative flex flex-col items-center justify-center rounded-full px-[14%] text-center max-sm:size-[196px]! sm:px-[15%]"
             style={`width:${size}px;height:${size}px;animation-duration:${7 + (i % 3) * 1.6}s;animation-delay:-${i * 1.7}s`}
           >
-            <span class="bubble-film" aria-hidden="true" />
+            <!-- The film spins: its square box, once rotated, sticks out past
+                 the circle and widened the page on phones. The round wrapper
+                 (overflow-hidden) clips that box, the film looks the same -->
+            <span class="absolute inset-0 overflow-hidden rounded-full" aria-hidden="true">
+              <span class="bubble-film" />
+            </span>
             <span class="bubble-shine absolute top-[13%] left-[20%] h-[16%] w-[30%] rotate-[-30deg]" aria-hidden="true" />
             <span class="bubble-shine absolute right-[19%] bottom-[14%] h-[6%] w-[12%] rotate-[-30deg] opacity-70" aria-hidden="true" />
 

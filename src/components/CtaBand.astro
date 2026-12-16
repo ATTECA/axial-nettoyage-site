@@ -57,7 +57,7 @@ const titleStart = cut >= 0 ? title.slice(0, cut).trimEnd() : title;
     <div class="text-center md:hidden">
       <!-- One line (whitespace-nowrap), smaller and semibold: lighter, and
            it sits neatly above the centred stickers -->
-      <h2 class="text-[1.6rem] leading-tight font-semibold whitespace-nowrap">
+      <h2 class="text-[1.6rem] leading-tight font-semibold whitespace-nowrap max-[359px]:text-[1.35rem]">
         {titleStart}{" "}
         {cut >= 0 && (
           <span>

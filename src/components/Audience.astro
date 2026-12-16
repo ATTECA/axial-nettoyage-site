@@ -54,7 +54,7 @@ const audiences = [
        end of the curve. Drawn in a 327-wide box = the text column. -->
   <svg
     viewBox="0 0 327 180"
-    class="pointer-events-none absolute -top-8 left-6 h-[180px] w-[327px] overflow-visible"
+    class="pointer-events-none absolute -top-8 left-6 h-[180px] w-[327px] overflow-visible max-[359px]:h-[150px] max-[359px]:w-[272px]"
     aria-hidden="true"
   >
     <defs>
@@ -74,7 +74,7 @@ const audiences = [
   </svg>
   <!-- whitespace-nowrap: "intervenons-nous ?" stays together, so the "?"
        never ends up alone on a line -->
-  <h2 class="text-[2rem] leading-tight font-semibold">
+  <h2 class="text-[2rem] leading-tight font-semibold max-[359px]:text-[1.6rem]">
     Pour qui<Sparkle class="ml-1 size-7 -translate-y-3" />{" "}
     <span class="whitespace-nowrap"><span class={gradientText}>intervenons&#8209;nous</span>&nbsp;?</span>
   </h2>
