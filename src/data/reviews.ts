@@ -26,6 +26,6 @@ export const reviews: Review[] = [
 export const googleRating: { score: number; count: number } | null = null;
 
 // Link that opens "Write a review" on the Google profile (Google Business
-// gives it under "Ask for reviews"). Empty for now: the button then leads
-// to the contact form instead.
-export const googleReviewUrl = "";
+// gives it under "Ask for reviews"). If empty, the button leads to the
+// contact form instead.
+export const googleReviewUrl = "https://g.page/r/CUXc3YQvFT3nEBM/review";
